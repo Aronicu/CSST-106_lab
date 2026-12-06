@@ -1,0 +1,743 @@
+{
+  "environment": {
+    "python": "3.14.10",
+    "opencv": "5.0.0",
+    "numpy": "2.5.4",
+    "matplotlib": "3.11.2"
+  },
+  "input_images": {
+    "low_contrast_gray": {
+      "path": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab03_histogram_equalization\\assets\\low_contrast_gray.png",
+      "file_size_bytes": 283175,
+      "dimensions": {
+        "height": 640,
+        "width": 960,
+        "channels": 1
+      },
+      "dtype": "uint8"
+    },
+    "low_contrast_color": {
+      "path": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab03_histogram_equalization\\assets\\low_contrast_color.png",
+      "file_size_bytes": 751500,
+      "dimensions": {
+        "height": 640,
+        "width": 960,
+        "channels": 3
+      },
+      "dtype": "uint8"
+    },
+    "uneven_lighting_gray": {
+      "path": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab03_histogram_equalization\\assets\\uneven_lighting_gray.png",
+      "file_size_bytes": 257825,
+      "dimensions": {
+        "height": 640,
+        "width": 960,
+        "channels": 1
+      },
+      "dtype": "uint8"
+    }
+  },
+  "rois": {
+    "flat_noise_roi": {
+      "x1": 16,
+      "y1": 16,
+      "x2": 228,
+      "y2": 172
+    },
+    "shadow_roi": {
+      "x1": 70,
+      "y1": 105,
+      "x2": 335,
+      "y2": 435
+    },
+    "highlight_roi": {
+      "x1": 575,
+      "y1": 110,
+      "x2": 885,
+      "y2": 420
+    }
+  },
+  "convertScaleAbs_params": {
+    "alpha": 2.4,
+    "beta": -148.0
+  },
+  "low_contrast_gray_metrics": {
+    "original": {
+      "dimensions": {
+        "height": 640,
+        "width": 960,
+        "channels": 1
+      },
+      "dtype": "uint8",
+      "min": 70,
+      "max": 150,
+      "mean": 110.1671,
+      "std": 16.0704,
+      "median": 114.0,
+      "p2": 73.0,
+      "p98": 130.0,
+      "dynamic_range": 80,
+      "michelson_contrast": 0.3636,
+      "shannon_entropy": 5.4801,
+      "flat_region_noise_std": 1.8281
+    },
+    "global_he": {
+      "dimensions": {
+        "height": 640,
+        "width": 960,
+        "channels": 1
+      },
+      "dtype": "uint8",
+      "min": 0,
+      "max": 255,
+      "mean": 130.7382,
+      "std": 75.3036,
+      "median": 128.0,
+      "p2": 5.0,
+      "p98": 250.0,
+      "dynamic_range": 255,
+      "michelson_contrast": 1.0,
+      "shannon_entropy": 5.4591,
+      "flat_region_noise_std": 22.0784
+    },
+    "linear_minmax": {
+      "dimensions": {
+        "height": 640,
+        "width": 960,
+        "channels": 1
+      },
+      "dtype": "uint8",
+      "min": 0,
+      "max": 255,
+      "mean": 128.0148,
+      "std": 51.2047,
+      "median": 140.0,
+      "p2": 10.0,
+      "p98": 191.0,
+      "dynamic_range": 255,
+      "michelson_contrast": 1.0,
+      "shannon_entropy": 5.4801,
+      "flat_region_noise_std": 5.7963
+    },
+    "linear_percentile_2_98": {
+      "dimensions": {
+        "height": 640,
+        "width": 960,
+        "channels": 1
+      },
+      "dtype": "uint8",
+      "min": 0,
+      "max": 255,
+      "mean": 166.1197,
+      "std": 71.1569,
+      "median": 183.0,
+      "p2": 0.0,
+      "p98": 255.0,
+      "dynamic_range": 255,
+      "michelson_contrast": 1.0,
+      "shannon_entropy": 5.3466,
+      "flat_region_noise_std": 8.2297
+    },
+    "linear_convertScaleAbs": {
+      "dimensions": {
+        "height": 640,
+        "width": 960,
+        "channels": 1
+      },
+      "dtype": "uint8",
+      "min": 20,
+      "max": 212,
+      "mean": 116.4001,
+      "std": 38.5705,
+      "median": 126.0,
+      "p2": 27.0,
+      "p98": 164.0,
+      "dynamic_range": 192,
+      "michelson_contrast": 0.8276,
+      "shannon_entropy": 5.4801,
+      "flat_region_noise_std": 4.4219
+    },
+    "clahe_2_8x8": {
+      "dimensions": {
+        "height": 640,
+        "width": 960,
+        "channels": 1
+      },
+      "dtype": "uint8",
+      "min": 46,
+      "max": 189,
+      "mean": 118.1113,
+      "std": 23.7812,
+      "median": 121.0,
+      "p2": 60.0,
+      "p98": 161.0,
+      "dynamic_range": 143,
+      "michelson_contrast": 0.6085,
+      "shannon_entropy": 6.5126,
+      "flat_region_noise_std": 5.6523
+    }
+  },
+  "low_contrast_color_metrics": {
+    "original": {
+      "dimensions": {
+        "height": 640,
+        "width": 960,
+        "channels": 3
+      },
+      "dtype": "uint8",
+      "min": 97,
+      "max": 175,
+      "mean": 144.5591,
+      "std": 13.8579,
+      "median": 151.0,
+      "p2": 113.0,
+      "p98": 165.0,
+      "dynamic_range": 78,
+      "michelson_contrast": 0.2868,
+      "shannon_entropy": 5.1277
+    },
+    "converted_gray": {
+      "dimensions": {
+        "height": 640,
+        "width": 960,
+        "channels": 1
+      },
+      "dtype": "uint8",
+      "min": 97,
+      "max": 175,
+      "mean": 144.5591,
+      "std": 13.858,
+      "median": 151.0,
+      "p2": 113.0,
+      "p98": 165.0,
+      "dynamic_range": 78,
+      "michelson_contrast": 0.2868,
+      "shannon_entropy": 5.1277
+    },
+    "converted_gray_he": {
+      "dimensions": {
+        "height": 640,
+        "width": 960,
+        "channels": 1
+      },
+      "dtype": "uint8",
+      "min": 0,
+      "max": 255,
+      "mean": 132.4554,
+      "std": 75.1991,
+      "median": 129.0,
+      "p2": 7.0,
+      "p98": 250.0,
+      "dynamic_range": 255,
+      "michelson_contrast": 1.0,
+      "shannon_entropy": 5.0715
+    },
+    "yuv_y_he": {
+      "dimensions": {
+        "height": 640,
+        "width": 960,
+        "channels": 3
+      },
+      "dtype": "uint8",
+      "min": 1,
+      "max": 254,
+      "mean": 132.4569,
+      "std": 75.0383,
+      "median": 129.0,
+      "p2": 7.0,
+      "p98": 249.0,
+      "dynamic_range": 253,
+      "michelson_contrast": 0.9922,
+      "shannon_entropy": 5.1037
+    },
+    "hsv_v_he": {
+      "dimensions": {
+        "height": 640,
+        "width": 960,
+        "channels": 3
+      },
+      "dtype": "uint8",
+      "min": 0,
+      "max": 243,
+      "mean": 120.7125,
+      "std": 66.8918,
+      "median": 123.0,
+      "p2": 4.0,
+      "p98": 231.0,
+      "dynamic_range": 243,
+      "michelson_contrast": 1.0,
+      "shannon_entropy": 7.2286
+    },
+    "bgr_naive_he": {
+      "dimensions": {
+        "height": 640,
+        "width": 960,
+        "channels": 3
+      },
+      "dtype": "uint8",
+      "min": 1,
+      "max": 254,
+      "mean": 131.8604,
+      "std": 67.0732,
+      "median": 133.0,
+      "p2": 14.0,
+      "p98": 239.0,
+      "dynamic_range": 253,
+      "michelson_contrast": 0.9922,
+      "shannon_entropy": 7.7981
+    },
+    "yuv_y_clahe_2_8x8": {
+      "dimensions": {
+        "height": 640,
+        "width": 960,
+        "channels": 3
+      },
+      "dtype": "uint8",
+      "min": 61,
+      "max": 207,
+      "mean": 146.7534,
+      "std": 19.04,
+      "median": 148.0,
+      "p2": 103.0,
+      "p98": 180.0,
+      "dynamic_range": 146,
+      "michelson_contrast": 0.5448,
+      "shannon_entropy": 6.1736
+    }
+  },
+  "color_preservation_metrics": {
+    "yuv_y_he": {
+      "mean_hue_shift_deg": 3.3689,
+      "mean_saturation_orig": 30.4973,
+      "mean_saturation_proc": 48.7922,
+      "channel_means_bgr": {
+        "B": 135.034,
+        "G": 133.087,
+        "R": 130.1707
+      },
+      "channel_mean_delta_bgr": {
+        "B": -12.4797,
+        "G": -12.1285,
+        "R": -11.9619
+      }
+    },
+    "hsv_v_he": {
+      "mean_hue_shift_deg": 1.1385,
+      "mean_saturation_orig": 30.4973,
+      "mean_saturation_proc": 34.2807,
+      "channel_means_bgr": {
+        "B": 125.2798,
+        "G": 121.4568,
+        "R": 117.5485
+      },
+      "channel_mean_delta_bgr": {
+        "B": -22.2339,
+        "G": -23.7586,
+        "R": -24.5841
+      }
+    },
+    "bgr_naive_he": {
+      "mean_hue_shift_deg": 22.6226,
+      "mean_saturation_orig": 30.4973,
+      "mean_saturation_proc": 101.4845,
+      "channel_means_bgr": {
+        "B": 130.1384,
+        "G": 132.0163,
+        "R": 132.2199
+      },
+      "channel_mean_delta_bgr": {
+        "B": -17.3753,
+        "G": -13.1992,
+        "R": -9.9127
+      }
+    },
+    "yuv_y_clahe_2_8x8": {
+      "mean_hue_shift_deg": 1.779,
+      "mean_saturation_orig": 30.4973,
+      "mean_saturation_proc": 30.0964,
+      "channel_means_bgr": {
+        "B": 149.6674,
+        "G": 147.3682,
+        "R": 144.3703
+      },
+      "channel_mean_delta_bgr": {
+        "B": 2.1537,
+        "G": 2.1528,
+        "R": 2.2378
+      }
+    }
+  },
+  "uneven_lighting_metrics": {
+    "original": {
+      "dimensions": {
+        "height": 640,
+        "width": 960,
+        "channels": 1
+      },
+      "dtype": "uint8",
+      "min": 17,
+      "max": 237,
+      "mean": 126.7198,
+      "std": 87.0993,
+      "median": 126.0,
+      "p2": 22.0,
+      "p98": 232.0,
+      "dynamic_range": 220,
+      "michelson_contrast": 0.8661,
+      "shannon_entropy": 6.8645
+    },
+    "global_he": {
+      "dimensions": {
+        "height": 640,
+        "width": 960,
+        "channels": 1
+      },
+      "dtype": "uint8",
+      "min": 0,
+      "max": 255,
+      "mean": 129.1851,
+      "std": 73.5652,
+      "median": 128.0,
+      "p2": 7.0,
+      "p98": 252.0,
+      "dynamic_range": 255,
+      "michelson_contrast": 1.0,
+      "shannon_entropy": 6.556
+    },
+    "clahe_2_8x8": {
+      "dimensions": {
+        "height": 640,
+        "width": 960,
+        "channels": 1
+      },
+      "dtype": "uint8",
+      "min": 16,
+      "max": 240,
+      "mean": 128.3814,
+      "std": 80.906,
+      "median": 129.0,
+      "p2": 26.0,
+      "p98": 231.0,
+      "dynamic_range": 224,
+      "michelson_contrast": 0.875,
+      "shannon_entropy": 7.138
+    },
+    "shadow_roi": {
+      "original": {
+        "min": 21,
+        "max": 61,
+        "mean": 32.234,
+        "std": 6.3089,
+        "dynamic_range": 40,
+        "michelson_contrast": 0.4878,
+        "shannon_entropy": 4.4222
+      },
+      "global_he": {
+        "min": 3,
+        "max": 105,
+        "mean": 56.5806,
+        "std": 22.1507,
+        "dynamic_range": 102,
+        "michelson_contrast": 0.9444,
+        "shannon_entropy": 4.4176
+      },
+      "clahe_2_8x8": {
+        "min": 19,
+        "max": 96,
+        "mean": 42.3314,
+        "std": 14.4647,
+        "dynamic_range": 77,
+        "michelson_contrast": 0.6696,
+        "shannon_entropy": 5.3412
+      }
+    },
+    "highlight_roi": {
+      "original": {
+        "min": 179,
+        "max": 235,
+        "mean": 219.3626,
+        "std": 9.6328,
+        "dynamic_range": 56,
+        "michelson_contrast": 0.1353,
+        "shannon_entropy": 4.9841
+      },
+      "global_he": {
+        "min": 145,
+        "max": 255,
+        "mean": 200.4693,
+        "std": 29.7863,
+        "dynamic_range": 110,
+        "michelson_contrast": 0.275,
+        "shannon_entropy": 4.9421
+      },
+      "clahe_2_8x8": {
+        "min": 150,
+        "max": 239,
+        "mean": 211.7939,
+        "std": 16.5195,
+        "dynamic_range": 89,
+        "michelson_contrast": 0.2288,
+        "shannon_entropy": 5.7091
+      }
+    }
+  },
+  "clahe_parameter_sweep": [
+    {
+      "clip_limit": 1.0,
+      "tile_grid_size": [
+        4,
+        4
+      ],
+      "min": 16,
+      "max": 241,
+      "mean": 127.6805,
+      "std": 85.0672,
+      "median": 128.0,
+      "dynamic_range": 225,
+      "michelson_contrast": 0.8755,
+      "shannon_entropy": 6.9675,
+      "shadow_roi_std": 9.3899,
+      "highlight_roi_std": 13.0027,
+      "runtime_ms": 0.3264
+    },
+    {
+      "clip_limit": 2.0,
+      "tile_grid_size": [
+        4,
+        4
+      ],
+      "min": 13,
+      "max": 243,
+      "mean": 127.9834,
+      "std": 81.6587,
+      "median": 128.0,
+      "dynamic_range": 230,
+      "michelson_contrast": 0.8984,
+      "shannon_entropy": 7.1782,
+      "shadow_roi_std": 13.5776,
+      "highlight_roi_std": 18.5135,
+      "runtime_ms": 0.3192
+    },
+    {
+      "clip_limit": 4.0,
+      "tile_grid_size": [
+        4,
+        4
+      ],
+      "min": 11,
+      "max": 246,
+      "mean": 128.3307,
+      "std": 74.6452,
+      "median": 127.0,
+      "dynamic_range": 235,
+      "michelson_contrast": 0.9144,
+      "shannon_entropy": 7.2813,
+      "shadow_roi_std": 20.7708,
+      "highlight_roi_std": 29.567,
+      "runtime_ms": 0.3087
+    },
+    {
+      "clip_limit": 8.0,
+      "tile_grid_size": [
+        4,
+        4
+      ],
+      "min": 9,
+      "max": 248,
+      "mean": 129.6485,
+      "std": 65.9576,
+      "median": 129.0,
+      "dynamic_range": 239,
+      "michelson_contrast": 0.93,
+      "shannon_entropy": 7.4574,
+      "shadow_roi_std": 28.2142,
+      "highlight_roi_std": 37.8189,
+      "runtime_ms": 0.3156
+    },
+    {
+      "clip_limit": 1.0,
+      "tile_grid_size": [
+        8,
+        8
+      ],
+      "min": 17,
+      "max": 239,
+      "mean": 127.9815,
+      "std": 83.7734,
+      "median": 129.0,
+      "dynamic_range": 222,
+      "michelson_contrast": 0.8672,
+      "shannon_entropy": 7.0026,
+      "shadow_roi_std": 10.3433,
+      "highlight_roi_std": 12.5555,
+      "runtime_ms": 0.3412
+    },
+    {
+      "clip_limit": 2.0,
+      "tile_grid_size": [
+        8,
+        8
+      ],
+      "min": 16,
+      "max": 240,
+      "mean": 128.3814,
+      "std": 80.906,
+      "median": 129.0,
+      "dynamic_range": 224,
+      "michelson_contrast": 0.875,
+      "shannon_entropy": 7.138,
+      "shadow_roi_std": 14.4647,
+      "highlight_roi_std": 16.5195,
+      "runtime_ms": 0.3368
+    },
+    {
+      "clip_limit": 4.0,
+      "tile_grid_size": [
+        8,
+        8
+      ],
+      "min": 15,
+      "max": 243,
+      "mean": 129.0117,
+      "std": 74.8947,
+      "median": 130.0,
+      "dynamic_range": 228,
+      "michelson_contrast": 0.8837,
+      "shannon_entropy": 7.409,
+      "shadow_roi_std": 21.4389,
+      "highlight_roi_std": 24.1875,
+      "runtime_ms": 0.3412
+    },
+    {
+      "clip_limit": 8.0,
+      "tile_grid_size": [
+        8,
+        8
+      ],
+      "min": 11,
+      "max": 245,
+      "mean": 129.9588,
+      "std": 65.4746,
+      "median": 128.0,
+      "dynamic_range": 234,
+      "michelson_contrast": 0.9141,
+      "shannon_entropy": 7.6292,
+      "shadow_roi_std": 33.1593,
+      "highlight_roi_std": 37.2917,
+      "runtime_ms": 0.3387
+    },
+    {
+      "clip_limit": 1.0,
+      "tile_grid_size": [
+        16,
+        16
+      ],
+      "min": 17,
+      "max": 240,
+      "mean": 128.7578,
+      "std": 83.8853,
+      "median": 129.0,
+      "dynamic_range": 223,
+      "michelson_contrast": 0.8677,
+      "shannon_entropy": 7.0241,
+      "shadow_roi_std": 10.2519,
+      "highlight_roi_std": 13.4258,
+      "runtime_ms": 0.357
+    },
+    {
+      "clip_limit": 2.0,
+      "tile_grid_size": [
+        16,
+        16
+      ],
+      "min": 16,
+      "max": 240,
+      "mean": 129.1621,
+      "std": 80.8205,
+      "median": 132.0,
+      "dynamic_range": 224,
+      "michelson_contrast": 0.875,
+      "shannon_entropy": 7.1301,
+      "shadow_roi_std": 14.1818,
+      "highlight_roi_std": 17.1662,
+      "runtime_ms": 0.3545
+    },
+    {
+      "clip_limit": 4.0,
+      "tile_grid_size": [
+        16,
+        16
+      ],
+      "min": 15,
+      "max": 242,
+      "mean": 130.1978,
+      "std": 75.6694,
+      "median": 130.0,
+      "dynamic_range": 227,
+      "michelson_contrast": 0.8833,
+      "shannon_entropy": 7.3403,
+      "shadow_roi_std": 20.5652,
+      "highlight_roi_std": 24.2708,
+      "runtime_ms": 0.3564
+    },
+    {
+      "clip_limit": 8.0,
+      "tile_grid_size": [
+        16,
+        16
+      ],
+      "min": 13,
+      "max": 244,
+      "mean": 131.1851,
+      "std": 66.9723,
+      "median": 130.0,
+      "dynamic_range": 231,
+      "michelson_contrast": 0.8988,
+      "shannon_entropy": 7.6018,
+      "shadow_roi_std": 30.0788,
+      "highlight_roi_std": 36.7419,
+      "runtime_ms": 0.3482
+    }
+  ],
+  "timings_ms": {
+    "runs": 20,
+    "cvtColor_BGR2GRAY_ms": 0.0426,
+    "calcHist_gray_ms": 0.0633,
+    "equalizeHist_gray_ms": 0.2428,
+    "equalizeHist_yuv_ms": 1.4885,
+    "equalizeHist_hsv_ms": 1.5696,
+    "equalizeHist_bgr_naive_ms": 2.0806,
+    "linear_minmax_ms": 2.8161,
+    "linear_percentile_2_98_ms": 5.2742,
+    "convertScaleAbs_ms": 0.0811,
+    "clahe_gray_2_8x8_ms": 0.3522,
+    "clahe_yuv_2_8x8_ms": 1.6782
+  },
+  "outputs": {
+    "raw_images": [
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab03_histogram_equalization\\outputs\\01_low_contrast_gray_original.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab03_histogram_equalization\\outputs\\02_low_contrast_gray_he.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab03_histogram_equalization\\outputs\\03_low_contrast_gray_minmax.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab03_histogram_equalization\\outputs\\04_low_contrast_gray_percentile_2_98.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab03_histogram_equalization\\outputs\\05_low_contrast_gray_convertScaleAbs.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab03_histogram_equalization\\outputs\\06_low_contrast_gray_clahe_2_8x8.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab03_histogram_equalization\\outputs\\07_low_contrast_color_original.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab03_histogram_equalization\\outputs\\08_low_contrast_color_he_yuv.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab03_histogram_equalization\\outputs\\09_low_contrast_color_he_hsv.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab03_histogram_equalization\\outputs\\10_low_contrast_color_he_bgr_naive.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab03_histogram_equalization\\outputs\\11_low_contrast_color_clahe_yuv.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab03_histogram_equalization\\outputs\\12_uneven_lighting_gray_original.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab03_histogram_equalization\\outputs\\13_uneven_lighting_gray_he.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab03_histogram_equalization\\outputs\\14_uneven_lighting_gray_clahe_2_8x8.png"
+    ],
+    "figures": {
+      "fig1": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab03_histogram_equalization\\outputs\\fig1_grayscale_he_and_histograms.png",
+      "fig2": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab03_histogram_equalization\\outputs\\fig2_color_he_yuv_hsv.png",
+      "fig3": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab03_histogram_equalization\\outputs\\fig3_contrast_comparison_and_histograms.png",
+      "fig4": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab03_histogram_equalization\\outputs\\fig4_uneven_illumination_and_noise_zoom.png",
+      "fig5": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab03_histogram_equalization\\outputs\\fig5_clahe_parameter_sweep.png"
+    },
+    "results_json": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab03_histogram_equalization\\outputs\\results.json",
+    "console_output_txt": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab03_histogram_equalization\\outputs\\console_output.txt"
+  }
+}
