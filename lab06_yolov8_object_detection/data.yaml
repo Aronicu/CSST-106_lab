@@ -1,0 +1,5 @@
+path: C:/Users/AronicMoe/Documents/Projects/CSST-106_Lab/lab06_yolov8_object_detection/dataset
+train: images/train
+val: images/val
+nc: 3
+names: ['circle', 'rectangle', 'triangle']
