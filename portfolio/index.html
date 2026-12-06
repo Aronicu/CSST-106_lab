@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSST106 — Computer Vision Lab Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="content">
+    <h1>CSST106 — Computer Vision Labs</h1>
+    <hr>
+    <p>
+      Laboratory portfolio for <strong>CSST106 (Perception and Computer Vision)</strong>,
+      completed at the College of Computer Studies, Laguna State Polytechnic University
+      during 1st Semester, AY 2026–2027.
+    </p>
+    <p>
+      The seven experiments trace a progressive pipeline from foundational pixel-array
+      manipulation, Sobel/Canny edge detection, and contrast equalization to local
+      invariant SURF features and homographies, PCA Eigenfaces classification, custom
+      YOLOv11n object detection, and classical vs. deep semantic segmentation.
+    </p>
+
+    <h2>Laboratory Experiments</h2>
+    <table class="tbl-shw">
+      <tr>
+        <td>
+          <a href="labs/lab01.html">Lab 01</a><br>
+          <span class="lab-meta">Weeks 1–2</span>
+        </td>
+        <td>
+          <a href="labs/lab01.html">Introduction to Computer Vision — Image Manipulation</a>
+          <br>
+          Examines digital images as 2D/3D <code>uint8</code> NumPy arrays, BGR/RGB/grayscale
+          color spaces, direct pixel inspection and mutation, ROI cropping, interpolation
+          resizing, and 90&deg; clockwise rotation.
+          <span class="lab-metrics">
+            Metrics: <code>sample_color.png</code> (800, 1200, 3) 2.75 MB &rarr; gray (800, 1200) 0.92 MB;
+            pixel (y=525, x=480) [18, 17, 146] &rarr; [255, 255, 0]; ROI (290, 270, 3).
+          </span>
+          <span class="lab-links">
+            <a href="labs/lab01.html">[open lab page]</a>
+            &middot;
+            <a href="assets/reports/CSST106_Lab_Experiment_01_Report.pdf">[report pdf]</a>
+          </span>
+          <a class="lab-thumb-link" href="labs/lab01.html">
+            <img class="lab-thumb" src="assets/lab01/fig1_original_and_bgr_channels.png" alt="Lab 01 cover: original image and BGR channel decomposition">
+          </a>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <a href="labs/lab02.html">Lab 02</a><br>
+          <span class="lab-meta">Weeks 3–4</span>
+        </td>
+        <td>
+          <a href="labs/lab02.html">Edge Detection Technique — Sobel &amp; Canny</a>
+          <br>
+          Conditions grayscale inputs with 3&times;3 Gaussian smoothing, computes Sobel
+          directional gradients and magnitude, and compares Canny hysteresis thresholding,
+          noise suppression, and latency across 20 runs.
+          <span class="lab-metrics">
+            Metrics: Sobel |G| max 599.35, mean 28.83, |G|&gt;100 = 7.14% (655 components, 7.9394 ms)
+            vs. Canny (100, 200) = 2.32% (71 components, 2.1750 ms); 3&times;3 blur cut Canny pixels by &minus;39.29%.
+          </span>
+          <span class="lab-links">
+            <a href="labs/lab02.html">[open lab page]</a>
+            &middot;
+            <a href="assets/reports/CSST106_Lab_Experiment_02_Report.pdf">[report pdf]</a>
+          </span>
+          <a class="lab-thumb-link" href="labs/lab02.html">
+            <img class="lab-thumb" src="assets/lab02/fig1_required_side_by_side.png" alt="Lab 02 cover: original, Sobel, and Canny side-by-side comparison">
+          </a>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <a href="labs/lab03.html">Lab 03</a><br>
+          <span class="lab-meta">Weeks 4–5</span>
+        </td>
+        <td>
+          <a href="labs/lab03.html">Histogram Equalization and Contrast Adjustment</a>
+          <br>
+          Analyzes image histograms and CDFs, compares global HE on grayscale and luminance-only
+          YUV/HSV color spaces against naive BGR HE, and evaluates linear stretching and CLAHE
+          under uneven illumination.
+          <span class="lab-metrics">
+            Metrics: Global HE expands [70, 150] &rarr; [0, 255] (noise std 1.83 &rarr; 22.08);
+            CLAHE (2.0, 8&times;8) lifts entropy 5.48 &rarr; 6.51 bits (noise std 5.65, 0.3522 ms);
+            HSV-V limits hue shift to 1.14&deg; vs. 22.62&deg; for naive BGR HE.
+          </span>
+          <span class="lab-links">
+            <a href="labs/lab03.html">[open lab page]</a>
+            &middot;
+            <a href="assets/reports/CSST106_Lab_Experiment_03_Report.pdf">[report pdf]</a>
+          </span>
+          <a class="lab-thumb-link" href="labs/lab03.html">
+            <img class="lab-thumb" src="assets/lab03/fig2_color_he_yuv_hsv.png" alt="Lab 03 cover: YUV, HSV, and naive BGR color histogram equalization">
+          </a>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <a href="labs/lab04.html">Lab 04</a><br>
+          <span class="lab-meta">Week 6</span>
+        </td>
+        <td>
+          <a href="labs/lab04.html">SURF Feature Detection &amp; Homography Matching</a>
+          <br>
+          Implements rotation-invariant Bay SURF and upright U-SURF using integral-image
+          Fast-Hessian responses (<code>surf_core.py</code>), sweeps Hessian thresholds, and
+          benchmarks BFMatcher + RANSAC homographies against SIFT and ORB.
+          <span class="lab-metrics">
+            Metrics: At T=400, 377 SURF/U-SURF kps (64-D) vs. 1014 SIFT / 1000 ORB;
+            on 35&deg;, 0.92&times; rotation, SURF retains 49 inliers (0.556 px grid RMSE)
+            while U-SURF collapses to 9 inliers (274.313 px RMSE).
+          </span>
+          <span class="lab-links">
+            <a href="labs/lab04.html">[open lab page]</a>
+            &middot;
+            <a href="assets/reports/CSST106_Lab_Experiment_04_Report.pdf">[report pdf]</a>
+          </span>
+          <a class="lab-thumb-link" href="labs/lab04.html">
+            <img class="lab-thumb" src="assets/lab04/fig6_surf_vs_usurf_rotation.png" alt="Lab 04 cover: SURF vs U-SURF homography matching under rotation">
+          </a>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <a href="labs/lab05.html">Lab 05</a><br>
+          <span class="lab-meta">Weeks 7–8</span>
+        </td>
+        <td>
+          <a href="labs/lab05.html">Facial Recognition using PCA (Eigenfaces)</a>
+          <br>
+          Extracts Eigenfaces from the LFW dataset (1,288 portraits, 7 classes, 50&times;37 px)
+          with leakage-free train-only PCA fitting, then trains an RBF-SVM classifier with
+          whitening ablation and progressive <code>k</code> reconstruction analysis.
+          <span class="lab-metrics">
+            Metrics: k=150 retains 94.56% variance (12.33&times; compression);
+            PCA(150, whiten=True) + RBF-SVM hits 84.88% test accuracy (macro F1 0.800)
+            vs. 79.46% (whiten=False) and 79.84% (raw pixels); PSNR 20.83 &rarr; 27.75 dB.
+          </span>
+          <span class="lab-links">
+            <a href="labs/lab05.html">[open lab page]</a>
+            &middot;
+            <a href="assets/reports/CSST106_Lab_Experiment_05_Report.pdf">[report pdf]</a>
+          </span>
+          <a class="lab-thumb-link" href="labs/lab05.html">
+            <img class="lab-thumb" src="assets/lab05/fig1_eigenfaces_top12.png" alt="Lab 05 cover: top 12 Eigenfaces extracted from LFW training faces">
+          </a>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <a href="labs/lab06.html">Lab 06</a><br>
+          <span class="lab-meta">Weeks 8–9</span>
+        </td>
+        <td>
+          <a href="labs/lab06.html">Object Detection with YOLOv11 / YOLOv8</a>
+          <br>
+          Runs pre-trained <code>yolo11n.pt</code> inference, generates a custom 3-class
+          YOLO-format geometric dataset (<code>circle</code>, <code>rectangle</code>,
+          <code>triangle</code>; 40 images at 320&times;320), and fine-tunes YOLOv11n on CPU.
+          <span class="lab-metrics">
+            Metrics: Part 1 <code>bus.jpg</code> 5 detections (0.62–0.94); 15-epoch custom CPU
+            training (36.99 s) reached mAP50 = 0.9688, mAP50-95 = 0.8278, Precision = 0.9879,
+            Recall = 0.9273; unseen predictions 0.97–1.00 confidence.
+          </span>
+          <span class="lab-links">
+            <a href="labs/lab06.html">[open lab page]</a>
+            &middot;
+            <a href="assets/reports/CSST106_Lab_Experiment_06_Report.pdf">[report pdf]</a>
+          </span>
+          <a class="lab-thumb-link" href="labs/lab06.html">
+            <img class="lab-thumb" src="assets/lab06/part1_pretrained_bus.jpg" alt="Lab 06 cover: pre-trained YOLOv11n object detections on bus.jpg">
+          </a>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <a href="labs/lab07.html">Lab 07</a><br>
+          <span class="lab-meta">Week 13</span>
+        </td>
+        <td>
+          <a href="labs/lab07.html">Image Segmentation Techniques</a>
+          <br>
+          Implements and benchmarks Thresholding (Otsu &amp; Adaptive Gaussian), Region-Based
+          (BFS Region Growing &amp; Watershed), Edge-Based (Canny + Contours), and pre-trained
+          DeepLabV3-ResNet50 semantic segmentation by IoU and runtime.
+          <span class="lab-metrics">
+            Metrics: BFS Region Growing IoU = 1.000 (36.89 ms); Edge-Based IoU = 0.982 (1.18 ms);
+            Watershed IoU = 0.981 (3.23 ms, 5 objects); Adaptive vs. Otsu IoU = 0.352 vs. 0.308;
+            DeepLabV3-ResNet50 1997.1 ms CPU inference.
+          </span>
+          <span class="lab-links">
+            <a href="labs/lab07.html">[open lab page]</a>
+            &middot;
+            <a href="assets/reports/CSST106_Lab_Experiment_07_Report.pdf">[report pdf]</a>
+          </span>
+          <a class="lab-thumb-link" href="labs/lab07.html">
+            <img class="lab-thumb" src="assets/lab07/04_semantic_segmentation_deeplabv3.png" alt="Lab 07 cover: DeepLabV3-ResNet50 semantic segmentation output">
+          </a>
+        </td>
+      </tr>
+    </table>
+
+    <h2>Tech Stack</h2>
+    <table class="tbl-shw">
+      <tr>
+        <td>Runtime:</td>
+        <td>Python 3.14.10</td>
+      </tr>
+      <tr>
+        <td>Core Vision:</td>
+        <td>OpenCV 5.0.0, NumPy 2.5.4, Matplotlib 3.11.2, Pillow 13.0.0 (Lab 07)</td>
+      </tr>
+      <tr>
+        <td>ML &amp; DL:</td>
+        <td>scikit-learn 1.9.1 (Lab 05), Ultralytics 8.4.215 (Lab 06), PyTorch 2.15.0+cpu (Labs 06–07), TorchVision 0.29.2+cpu (Lab 07)</td>
+      </tr>
+      <tr>
+        <td>Portfolio:</td>
+        <td>Static HTML5 &amp; pure CSS (zero JavaScript), Catppuccin Mocha palette, Courier Prime</td>
+      </tr>
+    </table>
+
+    <h2>Reports</h2>
+    <table class="tbl-shw">
+      <tr>
+        <td>Lab 01 PDF:</td>
+        <td><a href="assets/reports/CSST106_Lab_Experiment_01_Report.pdf">CSST106_Lab_Experiment_01_Report.pdf</a></td>
+      </tr>
+      <tr>
+        <td>Lab 02 PDF:</td>
+        <td><a href="assets/reports/CSST106_Lab_Experiment_02_Report.pdf">CSST106_Lab_Experiment_02_Report.pdf</a></td>
+      </tr>
+      <tr>
+        <td>Lab 03 PDF:</td>
+        <td><a href="assets/reports/CSST106_Lab_Experiment_03_Report.pdf">CSST106_Lab_Experiment_03_Report.pdf</a></td>
+      </tr>
+      <tr>
+        <td>Lab 04 PDF:</td>
+        <td><a href="assets/reports/CSST106_Lab_Experiment_04_Report.pdf">CSST106_Lab_Experiment_04_Report.pdf</a></td>
+      </tr>
+      <tr>
+        <td>Lab 05 PDF:</td>
+        <td><a href="assets/reports/CSST106_Lab_Experiment_05_Report.pdf">CSST106_Lab_Experiment_05_Report.pdf</a></td>
+      </tr>
+      <tr>
+        <td>Lab 06 PDF:</td>
+        <td><a href="assets/reports/CSST106_Lab_Experiment_06_Report.pdf">CSST106_Lab_Experiment_06_Report.pdf</a></td>
+      </tr>
+      <tr>
+        <td>Lab 07 PDF:</td>
+        <td><a href="assets/reports/CSST106_Lab_Experiment_07_Report.pdf">CSST106_Lab_Experiment_07_Report.pdf</a></td>
+      </tr>
+    </table>
+
+    <h2>Contact</h2>
+    <table class="tbl-shw">
+      <tr>
+        <td>Author:</td>
+        <td>Aronic (College of Computer Studies, LSPU &middot; 1st Sem, AY 2026–2027)</td>
+      </tr>
+      <tr>
+        <td>Email:</td>
+        <td><a href="mailto:aronicmoe@proton.me">aronicmoe@proton.me</a></td>
+      </tr>
+      <tr>
+        <td>GitHub:</td>
+        <td><a href="https://github.com/Aronicu/CSST-106_lab">https://github.com/Aronicu/CSST-106_lab</a></td>
+      </tr>
+      <tr>
+        <td>Site:</td>
+        <td><a href="https://aronic.moe/">https://aronic.moe/</a></td>
+      </tr>
+    </table>
+  </main>
+</body>
+</html>

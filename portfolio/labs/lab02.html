@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 02: Edge Detection (Sobel &amp; Canny) — CSST106</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <main id="content">
+    <p class="breadcrumb"><a href="../index.html">~/csst106</a> / lab02</p>
+    <h1>Lab 02: Edge Detection Technique — Sobel &amp; Canny</h1>
+    <hr>
+    <p>Condition grayscale imagery with a 3&times;3 Gaussian blur, compute Sobel directional gradients and magnitude alongside Canny hysteresis edge maps, and quantitatively benchmark edge density, noise suppression, structural fragmentation, and runtime latency.</p>
+
+    <h2>Metadata &amp; Key Metrics</h2>
+    <table class="tbl-shw">
+      <tr>
+        <td>Module:</td>
+        <td><code>lab02_edge_detection</code> <span class="lab-meta">(Weeks 3–4 &middot; Experiment 02 / Lab Exercise No. 3)</span></td>
+      </tr>
+      <tr>
+        <td>Techniques:</td>
+        <td><code>cv2.GaussianBlur</code> (3&times;3), <code>cv2.Sobel</code> (<code>CV_64F</code>, <code>ksize=3</code>), <code>cv2.magnitude</code>, <code>cv2.Canny</code>, <code>cv2.connectedComponents</code>, <code>cv2.findContours</code></td>
+      </tr>
+      <tr>
+        <td>Libraries:</td>
+        <td>Python 3.14.10, OpenCV 5.0.0, NumPy 2.5.4, Matplotlib 3.11.2</td>
+      </tr>
+      <tr>
+        <td>Metrics:</td>
+        <td><code>input.jpg</code> <code>(800, 1200)</code> (960,000 px); Sobel <code>|G|</code> max <code>599.35</code>, mean <code>28.83</code>, p99 <code>410.05</code>; Sobel <code>|G|&gt;100</code> = <code>68,526</code> px (<code>7.14%</code>, 655 components) vs. Canny <code>(100, 200)</code> = <code>22,304</code> px (<code>2.32%</code>, 71 components, 130 contours); 3&times;3 blur cut Canny edge pixels by <code>-39.29%</code> (<code>36,738</code> &rarr; <code>22,304</code>); 20-run mean latency: Sobel <code>7.9394 ms</code> vs. Canny <code>2.1750 ms</code>.</td>
+      </tr>
+      <tr>
+        <td>Report:</td>
+        <td><a href="../assets/reports/CSST106_Lab_Experiment_02_Report.pdf">CSST106_Lab_Experiment_02_Report.pdf</a></td>
+      </tr>
+    </table>
+
+    <h2>Methodology &amp; Highlights</h2>
+    <ul>
+      <li>Pre-conditioned grayscale <code>input.jpg</code> <code>(800, 1200)</code> with a 3&times;3 Gaussian filter, cutting Canny <code>(100, 200)</code> spurious edge pixels by <code>-39.29%</code> (<code>36,738</code> to <code>22,304</code>) in blur vs. no-blur ablation.</li>
+      <li>Computed 64-bit float Sobel directional derivatives (<code>Gx</code>, <code>Gy</code>, <code>ksize=3</code>) and combined magnitude <code>|G|</code> (max <code>599.35</code>, mean <code>28.83</code>, p99 <code>410.05</code>).</li>
+      <li>Swept Canny hysteresis thresholds across <code>(50, 100)</code>, <code>(100, 200)</code>, and <code>(150, 300)</code> with zoomed detail crops to inspect weak-edge linking versus suppression.</li>
+      <li>Measured structural continuity using connected components and contour counts: Canny <code>(100, 200)</code> yielded <code>71</code> components (<code>130</code> contours, <code>2.32%</code> density) compared to <code>655</code> components (<code>7.14%</code> density) for thresholded Sobel <code>|G|&gt;100</code>.</li>
+      <li>Evaluated a horizontal scanline intensity and gradient profile at <code>y=350</code> alongside 20-run warmup-adjusted timing (Sobel <code>7.9394 ms</code> vs. Canny <code>2.1750 ms</code>).</li>
+    </ul>
+
+    <h2>Output Figures</h2>
+    <div class="gallery">
+      <figure id="card-fig1" class="figure-item is-hero">
+        <a class="figure-link" href="#zoom-fig1">
+          <img class="figure-img" src="../assets/lab02/fig1_required_side_by_side.png" alt="Side-by-side comparison of grayscale input, Sobel magnitude, and Canny edges">
+          <span class="figure-zoom">[zoom]</span>
+        </a>
+        <figcaption class="figure-caption">Figure 1: Side-by-side comparison of grayscale input <code>(800, 1200)</code>, Sobel gradient magnitude, and Canny <code>(100, 200)</code> edges.</figcaption>
+      </figure>
+
+      <figure id="card-fig2" class="figure-item">
+        <a class="figure-link" href="#zoom-fig2">
+          <img class="figure-img" src="../assets/lab02/fig2_sobel_directional_gradients.png" alt="Sobel horizontal Gx, vertical Gy, and gradient magnitude maps">
+          <span class="figure-zoom">[zoom]</span>
+        </a>
+        <figcaption class="figure-caption">Figure 2: Sobel directional gradients (<code>Gx</code>, <code>Gy</code>, <code>CV_64F</code>) and Euclidean gradient magnitude <code>|G|</code>.</figcaption>
+      </figure>
+
+      <figure id="card-fig3" class="figure-item">
+        <a class="figure-link" href="#zoom-fig3">
+          <img class="figure-img" src="../assets/lab02/fig4_canny_thresholds_and_zoom.png" alt="Canny hysteresis threshold sweep and zoomed edge detail">
+          <span class="figure-zoom">[zoom]</span>
+        </a>
+        <figcaption class="figure-caption">Figure 3: Three-pair Canny hysteresis threshold sweep <code>(50,100)</code>, <code>(100,200)</code>, and <code>(150,300)</code> with zoomed edge crops.</figcaption>
+      </figure>
+
+      <figure id="card-fig4" class="figure-item">
+        <a class="figure-link" href="#zoom-fig4">
+          <img class="figure-img" src="../assets/lab02/fig5_scanline_and_metrics.png" alt="Scanline profile at y=350 and quantitative comparison metrics">
+          <span class="figure-zoom">[zoom]</span>
+        </a>
+        <figcaption class="figure-caption">Figure 4: Horizontal scanline profile at <code>y=350</code> alongside edge density, component count, and latency benchmarks.</figcaption>
+      </figure>
+    </div>
+
+    <div id="zoom-fig1" class="lightbox">
+      <div class="lightbox-frame">
+        <img src="../assets/lab02/fig1_required_side_by_side.png" alt="Side-by-side comparison of grayscale input, Sobel magnitude, and Canny edges">
+        <div class="lightbox-bar">
+          <span>Figure 1: Side-by-side comparison of grayscale input <code>(800, 1200)</code>, Sobel gradient magnitude, and Canny <code>(100, 200)</code> edges.</span>
+          <a class="lightbox-close" href="#card-fig1">[close]</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="zoom-fig2" class="lightbox">
+      <div class="lightbox-frame">
+        <img src="../assets/lab02/fig2_sobel_directional_gradients.png" alt="Sobel horizontal Gx, vertical Gy, and gradient magnitude maps">
+        <div class="lightbox-bar">
+          <span>Figure 2: Sobel directional gradients (<code>Gx</code>, <code>Gy</code>, <code>CV_64F</code>) and Euclidean gradient magnitude <code>|G|</code>.</span>
+          <a class="lightbox-close" href="#card-fig2">[close]</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="zoom-fig3" class="lightbox">
+      <div class="lightbox-frame">
+        <img src="../assets/lab02/fig4_canny_thresholds_and_zoom.png" alt="Canny hysteresis threshold sweep and zoomed edge detail">
+        <div class="lightbox-bar">
+          <span>Figure 3: Three-pair Canny hysteresis threshold sweep <code>(50,100)</code>, <code>(100,200)</code>, and <code>(150,300)</code> with zoomed edge crops.</span>
+          <a class="lightbox-close" href="#card-fig3">[close]</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="zoom-fig4" class="lightbox">
+      <div class="lightbox-frame">
+        <img src="../assets/lab02/fig5_scanline_and_metrics.png" alt="Scanline profile at y=350 and quantitative comparison metrics">
+        <div class="lightbox-bar">
+          <span>Figure 4: Horizontal scanline profile at <code>y=350</code> alongside edge density, component count, and latency benchmarks.</span>
+          <a class="lightbox-close" href="#card-fig4">[close]</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lab-nav">
+      <span><a href="lab01.html">&larr; Lab 01</a></span>
+      <span><a href="../index.html">index</a></span>
+      <span><a href="lab03.html">Lab 03 &rarr;</a></span>
+    </div>
+
+    <p class="page-end">CSST106 &middot; Perception and Computer Vision &middot; Aronic</p>
+  </main>
+</body>
+</html>

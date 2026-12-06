@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 01: Image Manipulation — CSST106</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <main id="content">
+    <p class="breadcrumb"><a href="../index.html">~/csst106</a> / lab01</p>
+    <h1>Lab 01: Introduction to Computer Vision — Image Manipulation</h1>
+    <hr>
+    <p>Examine digital images as 2D and 3D <code>uint8</code> NumPy arrays, distinguish BGR, RGB, and grayscale color representations, inspect and mutate individual pixel intensities, and perform region-of-interest (ROI) cropping, interpolated resizing, and 90&deg; clockwise rotation.</p>
+
+    <h2>Metadata &amp; Key Metrics</h2>
+    <table class="tbl-shw">
+      <tr>
+        <td>Module:</td>
+        <td><code>lab01_images</code> <span class="lab-meta">(Weeks 1–2)</span></td>
+      </tr>
+      <tr>
+        <td>Techniques:</td>
+        <td><code>cv2.imread</code>, <code>cv2.cvtColor</code> (<code>BGR2RGB</code>, <code>BGR2GRAY</code>), <code>cv2.split</code>, NumPy slicing &amp; pixel mutation, <code>cv2.resize</code> (<code>INTER_AREA</code>, <code>INTER_CUBIC</code>), <code>cv2.rotate</code> (<code>ROTATE_90_CLOCKWISE</code>)</td>
+      </tr>
+      <tr>
+        <td>Libraries:</td>
+        <td>Python 3.14.10, OpenCV 5.0.0, NumPy 2.5.4, Matplotlib 3.11.2</td>
+      </tr>
+      <tr>
+        <td>Metrics:</td>
+        <td><code>sample_color.png</code> <code>(800, 1200, 3)</code> <code>uint8</code> (960,000 px; 2.75 MB) &rarr; grayscale <code>(800, 1200)</code> (0.92 MB); pixel <code>(y=525, x=480)</code> BGR <code>[18, 17, 146]</code> &rarr; <code>[255, 255, 0]</code>; ROI <code>img[340:630, 335:605]</code> <code>(290, 270, 3)</code>; 0.5&times; <code>(400, 600, 3)</code>, 1.5&times; <code>(1200, 1800, 3)</code>; 90&deg; CW <code>(1200, 800, 3)</code>.</td>
+      </tr>
+      <tr>
+        <td>Report:</td>
+        <td><a href="../assets/reports/CSST106_Lab_Experiment_01_Report.pdf">CSST106_Lab_Experiment_01_Report.pdf</a></td>
+      </tr>
+    </table>
+
+    <h2>Methodology &amp; Highlights</h2>
+    <ul>
+      <li>Loaded <code>sample_color.png</code> as a 3-channel <code>uint8</code> BGR tensor <code>(800, 1200, 3)</code> and split it into individual Blue, Green, and Red channel planes via <code>cv2.split</code>.</li>
+      <li>Converted BGR to RGB for Matplotlib display and to 2D grayscale <code>(800, 1200)</code> using <code>cv2.cvtColor</code>, cutting raw array footprint from 2.75 MB to 0.92 MB.</li>
+      <li>Inspected and mutated target pixel <code>(y=525, x=480)</code> from BGR <code>[18, 17, 146]</code> to cyan <code>[255, 255, 0]</code>, verified with a 21&times;21 zoomed inset.</li>
+      <li>Cropped ROI <code>img[340:630, 335:605]</code> <code>(290, 270, 3)</code>, resampled with <code>INTER_AREA</code> (0.5&times;) and <code>INTER_CUBIC</code> (1.5&times;), and rotated 90&deg; clockwise to <code>(1200, 800, 3)</code>.</li>
+      <li>Captured full execution logs using <code>TeeLogger</code>, exported structured metrics to <code>results.json</code>, and rendered 200-DPI annotated figures.</li>
+    </ul>
+
+    <h2>Output Figures</h2>
+    <div class="gallery">
+      <figure id="card-fig1" class="figure-item is-hero">
+        <a class="figure-link" href="#zoom-fig1">
+          <img class="figure-img" src="../assets/lab01/fig1_original_and_bgr_channels.png" alt="Original RGB image and decomposed Blue, Green, and Red channel planes">
+          <span class="figure-zoom">[zoom]</span>
+        </a>
+        <figcaption class="figure-caption">Figure 1: Original RGB image <code>(800, 1200, 3)</code> and decomposed Blue, Green, and Red channel intensity maps.</figcaption>
+      </figure>
+
+      <figure id="card-fig2" class="figure-item">
+        <a class="figure-link" href="#zoom-fig2">
+          <img class="figure-img" src="../assets/lab01/fig3_pixel_inspection_modification.png" alt="Pixel inspection and mutation at (y=525, x=480) with 21x21 zoomed inset">
+          <span class="figure-zoom">[zoom]</span>
+        </a>
+        <figcaption class="figure-caption">Figure 2: Pixel inspection and mutation at <code>(y=525, x=480)</code> from BGR <code>[18, 17, 146]</code> to <code>[255, 255, 0]</code> with 21&times;21 inset.</figcaption>
+      </figure>
+
+      <figure id="card-fig3" class="figure-item">
+        <a class="figure-link" href="#zoom-fig3">
+          <img class="figure-img" src="../assets/lab01/fig4_roi_crop.png" alt="ROI crop extracted via NumPy array slicing">
+          <span class="figure-zoom">[zoom]</span>
+        </a>
+        <figcaption class="figure-caption">Figure 3: Region of Interest (ROI) extracted via NumPy slicing <code>img[340:630, 335:605]</code> <code>(290, 270, 3)</code>.</figcaption>
+      </figure>
+
+      <figure id="card-fig4" class="figure-item">
+        <a class="figure-link" href="#zoom-fig4">
+          <img class="figure-img" src="../assets/lab01/fig5_resize_comparison.png" alt="Resize comparison between 0.5x INTER_AREA and 1.5x INTER_CUBIC">
+          <span class="figure-zoom">[zoom]</span>
+        </a>
+        <figcaption class="figure-caption">Figure 4: Spatial scaling comparison at 0.5&times; (<code>INTER_AREA</code>, 400&times;600) and 1.5&times; (<code>INTER_CUBIC</code>, 1200&times;1800).</figcaption>
+      </figure>
+    </div>
+
+    <div id="zoom-fig1" class="lightbox">
+      <div class="lightbox-frame">
+        <img src="../assets/lab01/fig1_original_and_bgr_channels.png" alt="Original RGB image and decomposed Blue, Green, and Red channel planes">
+        <div class="lightbox-bar">
+          <span>Figure 1: Original RGB image <code>(800, 1200, 3)</code> and decomposed Blue, Green, and Red channel intensity maps.</span>
+          <a class="lightbox-close" href="#card-fig1">[close]</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="zoom-fig2" class="lightbox">
+      <div class="lightbox-frame">
+        <img src="../assets/lab01/fig3_pixel_inspection_modification.png" alt="Pixel inspection and mutation at (y=525, x=480) with 21x21 zoomed inset">
+        <div class="lightbox-bar">
+          <span>Figure 2: Pixel inspection and mutation at <code>(y=525, x=480)</code> from BGR <code>[18, 17, 146]</code> to <code>[255, 255, 0]</code> with 21&times;21 inset.</span>
+          <a class="lightbox-close" href="#card-fig2">[close]</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="zoom-fig3" class="lightbox">
+      <div class="lightbox-frame">
+        <img src="../assets/lab01/fig4_roi_crop.png" alt="ROI crop extracted via NumPy array slicing">
+        <div class="lightbox-bar">
+          <span>Figure 3: Region of Interest (ROI) extracted via NumPy slicing <code>img[340:630, 335:605]</code> <code>(290, 270, 3)</code>.</span>
+          <a class="lightbox-close" href="#card-fig3">[close]</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="zoom-fig4" class="lightbox">
+      <div class="lightbox-frame">
+        <img src="../assets/lab01/fig5_resize_comparison.png" alt="Resize comparison between 0.5x INTER_AREA and 1.5x INTER_CUBIC">
+        <div class="lightbox-bar">
+          <span>Figure 4: Spatial scaling comparison at 0.5&times; (<code>INTER_AREA</code>, 400&times;600) and 1.5&times; (<code>INTER_CUBIC</code>, 1200&times;1800).</span>
+          <a class="lightbox-close" href="#card-fig4">[close]</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lab-nav">
+      <span><a href="../index.html">&larr; Home</a></span>
+      <span><a href="../index.html">index</a></span>
+      <span><a href="lab02.html">Lab 02 &rarr;</a></span>
+    </div>
+
+    <p class="page-end">CSST106 &middot; Perception and Computer Vision &middot; Aronic</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 07: Image Segmentation Techniques — CSST106</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <main id="content">
+    <p class="breadcrumb"><a href="../index.html">~/csst106</a> / lab07</p>
+    <h1>Lab 07: Image Segmentation Techniques</h1>
+    <hr>
+    <p>Implement and compare four image segmentation approaches&mdash;Thresholding (Otsu &amp; Adaptive Gaussian), Region-Based (BFS Region Growing &amp; Watershed), Edge-Based (Canny + Closed Contours), and Semantic Segmentation (DeepLabV3-ResNet50)&mdash;quantified via Intersection over Union (IoU) and CPU runtime.</p>
+
+    <h2>Metadata &amp; Key Metrics</h2>
+    <table class="tbl-shw">
+      <tr><td>Module:</td><td><code>lab07_segmentation</code> <span class="lab-meta">(Week 13)</span></td></tr>
+      <tr><td>Techniques:</td><td><code>cv2.threshold(THRESH_OTSU)</code>, <code>cv2.adaptiveThreshold</code> (<code>ADAPTIVE_THRESH_GAUSSIAN_C</code> + morph open), <code>deque</code> BFS region growing (<code>threshold=25</code>), <code>cv2.distanceTransform</code> + <code>cv2.watershed</code>, <code>cv2.Canny(50,150)</code> + <code>MORPH_CLOSE</code> + <code>cv2.findContours</code>, <code>deeplabv3_resnet50</code></td></tr>
+      <tr><td>Libraries:</td><td>Python 3.14.10, OpenCV 5.0.0, PyTorch 2.15.0+cpu, TorchVision 0.29.2+cpu, Pillow 13.0.0, NumPy 2.5.4, Matplotlib 3.11.2</td></tr>
+      <tr><td>Metrics:</td><td>Non-uniform illumination (360&times;480): Otsu Global IoU = 0.308 (3.45 ms) vs. Adaptive Gaussian IoU = 0.352 (1.90 ms). Touching objects (360&times;480): BFS Region Growing IoU = 1.000 (36.89 ms) vs. Watershed IoU = 0.981 (3.23 ms, 5 objects separated). Edge-Based (Canny + Contours): IoU = 0.982 (1.18 ms). Semantic (DeepLabV3-ResNet50 on <code>deeplab1.png</code>): 1997.1 ms CPU inference detecting <code>__background__</code>, <code>person</code>, and <code>sheep</code>.</td></tr>
+      <tr><td>Report:</td><td><a href="../assets/reports/CSST106_Lab_Experiment_07_Report.pdf">CSST106_Lab_Experiment_07_Report.pdf</a></td></tr>
+    </table>
+
+    <h2>Methodology &amp; Highlights</h2>
+    <ul>
+      <li>Quantitative IoU and millisecond runtime benchmarking contrasting classical OpenCV pipelines against pre-trained deep semantic segmentation.</li>
+      <li>Non-uniform illumination evaluation (360&times;480) demonstrating Adaptive Gaussian thresholding outperforming global Otsu in both IoU (0.352 vs. 0.308) and execution time (1.90 ms vs. 3.45 ms).</li>
+      <li>Touching-object separation comparing exact seed-driven BFS region growing (IoU 1.000, 36.89 ms) against distance-transform Watershed (IoU 0.981, 3.23 ms, cleanly separating 5 objects).</li>
+      <li>Fast edge-based closed-contour extraction via Canny (50, 150) and <code>MORPH_CLOSE</code> (IoU 0.982 in 1.18 ms) contrasted with dense DeepLabV3-ResNet50 semantic class masks (1997.1 ms CPU inference).</li>
+    </ul>
+
+    <h2>Output Figures</h2>
+    <div class="gallery">
+      <figure id="card-fig1" class="figure-item is-hero">
+        <a class="figure-link" href="#zoom-fig1">
+          <img class="figure-img" src="../assets/lab07/04_semantic_segmentation_deeplabv3.png" alt="DeepLabV3-ResNet50 semantic segmentation output on deeplab1.png">
+          <span class="figure-zoom">[zoom]</span>
+        </a>
+        <figcaption class="figure-caption">Figure 1: DeepLabV3-ResNet50 semantic segmentation on deeplab1.png (1997.1 ms CPU inference) identifying __background__, person, and sheep.</figcaption>
+      </figure>
+
+      <figure id="card-fig2" class="figure-item">
+        <a class="figure-link" href="#zoom-fig2">
+          <img class="figure-img" src="../assets/lab07/02_region_based_segmentation.png" alt="BFS Region Growing and Watershed segmentation on touching objects">
+          <span class="figure-zoom">[zoom]</span>
+        </a>
+        <figcaption class="figure-caption">Figure 2: Region-based segmentation on touching objects: BFS Region Growing (IoU 1.000, 36.89 ms) vs. Watershed (IoU 0.981, 3.23 ms, 5 objects).</figcaption>
+      </figure>
+
+      <figure id="card-fig3" class="figure-item">
+        <a class="figure-link" href="#zoom-fig3">
+          <img class="figure-img" src="../assets/lab07/01_thresholding_comparison.png" alt="Otsu vs Adaptive Gaussian thresholding under uneven lighting">
+          <span class="figure-zoom">[zoom]</span>
+        </a>
+        <figcaption class="figure-caption">Figure 3: Thresholding under non-uniform illumination (360&times;480): Otsu Global (IoU 0.308, 3.45 ms) vs. Adaptive Gaussian (IoU 0.352, 1.90 ms).</figcaption>
+      </figure>
+
+      <figure id="card-fig4" class="figure-item">
+        <a class="figure-link" href="#zoom-fig4">
+          <img class="figure-img" src="../assets/lab07/03_edge_based_segmentation.png" alt="Edge-based segmentation using Canny and morphological contour closing">
+          <span class="figure-zoom">[zoom]</span>
+        </a>
+        <figcaption class="figure-caption">Figure 4: Edge-based segmentation via Canny (50, 150), morphological closing, and filled contours achieving 0.982 IoU in 1.18 ms.</figcaption>
+      </figure>
+    </div>
+
+    <div id="zoom-fig1" class="lightbox">
+      <div class="lightbox-frame">
+        <img src="../assets/lab07/04_semantic_segmentation_deeplabv3.png" alt="DeepLabV3-ResNet50 semantic segmentation output on deeplab1.png">
+        <div class="lightbox-bar">
+          <span>Figure 1: DeepLabV3-ResNet50 semantic segmentation on deeplab1.png (1997.1 ms CPU inference) identifying __background__, person, and sheep.</span>
+          <a class="lightbox-close" href="#card-fig1">[close]</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="zoom-fig2" class="lightbox">
+      <div class="lightbox-frame">
+        <img src="../assets/lab07/02_region_based_segmentation.png" alt="BFS Region Growing and Watershed segmentation on touching objects">
+        <div class="lightbox-bar">
+          <span>Figure 2: Region-based segmentation on touching objects: BFS Region Growing (IoU 1.000, 36.89 ms) vs. Watershed (IoU 0.981, 3.23 ms, 5 objects).</span>
+          <a class="lightbox-close" href="#card-fig2">[close]</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="zoom-fig3" class="lightbox">
+      <div class="lightbox-frame">
+        <img src="../assets/lab07/01_thresholding_comparison.png" alt="Otsu vs Adaptive Gaussian thresholding under uneven lighting">
+        <div class="lightbox-bar">
+          <span>Figure 3: Thresholding under non-uniform illumination (360&times;480): Otsu Global (IoU 0.308, 3.45 ms) vs. Adaptive Gaussian (IoU 0.352, 1.90 ms).</span>
+          <a class="lightbox-close" href="#card-fig3">[close]</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="zoom-fig4" class="lightbox">
+      <div class="lightbox-frame">
+        <img src="../assets/lab07/03_edge_based_segmentation.png" alt="Edge-based segmentation using Canny and morphological contour closing">
+        <div class="lightbox-bar">
+          <span>Figure 4: Edge-based segmentation via Canny (50, 150), morphological closing, and filled contours achieving 0.982 IoU in 1.18 ms.</span>
+          <a class="lightbox-close" href="#card-fig4">[close]</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lab-nav">
+      <span><a href="lab06.html">&larr; Lab 06</a></span>
+      <span><a href="../index.html">index</a></span>
+      <span><a href="../index.html">index &rarr;</a></span>
+    </div>
+
+    <p class="page-end">CSST106 &middot; Computer Vision and Perception &middot; Aronic</p>
+  </main>
+</body>
+</html>

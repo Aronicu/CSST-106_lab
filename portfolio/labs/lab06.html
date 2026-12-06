@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 06: Object Detection with YOLOv11 / YOLOv8 — CSST106</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <main id="content">
+    <p class="breadcrumb"><a href="../index.html">~/csst106</a> / lab06</p>
+    <h1>Lab 06: Object Detection with YOLOv11 / YOLOv8</h1>
+    <hr>
+    <p>Run pre-trained YOLOv11n inference on natural scenes, construct a custom YOLO-format multi-class geometric dataset (<code>data.yaml</code>), fine-tune <code>yolo11n.pt</code> on CPU, and evaluate mAP, Precision, Recall, and unseen test image predictions.</p>
+
+    <h2>Metadata &amp; Key Metrics</h2>
+    <table class="tbl-shw">
+      <tr><td>Module:</td><td><code>lab06_yolov8_object_detection</code> <span class="lab-meta">(Weeks 8&ndash;9)</span></td></tr>
+      <tr><td>Techniques:</td><td><code>ultralytics.YOLO</code> (<code>yolo11n.pt</code>), normalized YOLO bounding boxes (<code>circle</code>, <code>rectangle</code>, <code>triangle</code>), OpenCV synthetic shape dataset generator</td></tr>
+      <tr><td>Libraries:</td><td>Python 3.14.10, Ultralytics 8.4.215, PyTorch 2.15.0+cpu, OpenCV 5.0.0, NumPy 2.5.4</td></tr>
+      <tr><td>Metrics:</td><td>Part 1 <code>bus.jpg</code>: 5 detections (<code>bus</code> 0.94; <code>person</code> 0.89, 0.88, 0.86, 0.62). Custom dataset: 40 images (30 train / 10 val, 320&times;320, 3 classes, 31 val instances). 15 epochs on CPU (36.99 s / 0.010 hrs, <code>batch=8</code>, <code>imgsz=320</code>) achieved <code>best.pt</code> validation mAP50 = 0.9688, mAP50-95 = 0.8278, Precision = 0.9879, Recall = 0.9273 (epoch 15 <code>results.csv</code>: 0.96878 / 0.82902 / 0.9883 / 0.9271); unseen test predictions at 0.97&ndash;1.00 confidence.</td></tr>
+      <tr><td>Report:</td><td><a href="../assets/reports/CSST106_Lab_Experiment_06_Report.pdf">CSST106_Lab_Experiment_06_Report.pdf</a></td></tr>
+    </table>
+
+    <h2>Methodology &amp; Highlights</h2>
+    <ul>
+      <li>Pre-trained YOLOv11n inference on <code>bus.jpg</code> accurately localizing 5 instances (1 bus at 0.94 confidence and 4 persons from 0.62 to 0.89).</li>
+      <li>Reproducible end-to-end script generating 40 annotated 320&times;320 geometric scenes across 3 classes (<code>circle</code>, <code>rectangle</code>, <code>triangle</code>) and writing <code>data.yaml</code>.</li>
+      <li>Lightweight CPU fine-tuning of <code>yolo11n.pt</code> for 15 epochs in 36.99 s (<code>batch=8</code>, <code>imgsz=320</code>), reaching 0.9688 mAP50 and 0.9879 Precision across 31 validation instances.</li>
+      <li>Validation batch visual verification and unseen test-image inference exporting annotated bounding boxes at 0.97&ndash;1.00 confidence.</li>
+    </ul>
+
+    <h2>Output Figures</h2>
+    <div class="gallery">
+      <figure id="card-fig1" class="figure-item is-hero">
+        <a class="figure-link" href="#zoom-fig1">
+          <img class="figure-img" src="../assets/lab06/part1_pretrained_bus.jpg" alt="Pre-trained YOLOv11n detections on bus.jpg">
+          <span class="figure-zoom">[zoom]</span>
+        </a>
+        <figcaption class="figure-caption">Figure 1: Pre-trained YOLOv11n inference on bus.jpg detecting 5 objects (bus 0.94; person 0.89, 0.88, 0.86, 0.62).</figcaption>
+      </figure>
+
+      <figure id="card-fig2" class="figure-item">
+        <a class="figure-link" href="#zoom-fig2">
+          <img class="figure-img" src="../assets/lab06/results.png" alt="YOLOv11n 15-epoch fine-tuning loss and mAP curves">
+          <span class="figure-zoom">[zoom]</span>
+        </a>
+        <figcaption class="figure-caption">Figure 2: 15-epoch fine-tuning curves (losses, Precision 0.9883, Recall 0.9271, mAP50 0.96878, mAP50-95 0.82902).</figcaption>
+      </figure>
+
+      <figure id="card-fig3" class="figure-item">
+        <a class="figure-link" href="#zoom-fig3">
+          <img class="figure-img" src="../assets/lab06/val_batch0_pred.jpg" alt="Validation batch predictions on custom geometric shapes">
+          <span class="figure-zoom">[zoom]</span>
+        </a>
+        <figcaption class="figure-caption">Figure 3: Validation batch predictions across the 3 custom classes (circle, rectangle, triangle).</figcaption>
+      </figure>
+
+      <figure id="card-fig4" class="figure-item">
+        <a class="figure-link" href="#zoom-fig4">
+          <img class="figure-img" src="../assets/lab06/part4_prediction_1.jpg" alt="Fine-tuned YOLOv11n prediction on unseen synthetic test scene">
+          <span class="figure-zoom">[zoom]</span>
+        </a>
+        <figcaption class="figure-caption">Figure 4: Unseen test scene prediction using best.pt weights achieving 0.97&ndash;1.00 confidence.</figcaption>
+      </figure>
+    </div>
+
+    <div id="zoom-fig1" class="lightbox">
+      <div class="lightbox-frame">
+        <img src="../assets/lab06/part1_pretrained_bus.jpg" alt="Pre-trained YOLOv11n detections on bus.jpg">
+        <div class="lightbox-bar">
+          <span>Figure 1: Pre-trained YOLOv11n inference on bus.jpg detecting 5 objects (bus 0.94; person 0.89, 0.88, 0.86, 0.62).</span>
+          <a class="lightbox-close" href="#card-fig1">[close]</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="zoom-fig2" class="lightbox">
+      <div class="lightbox-frame">
+        <img src="../assets/lab06/results.png" alt="YOLOv11n 15-epoch fine-tuning loss and mAP curves">
+        <div class="lightbox-bar">
+          <span>Figure 2: 15-epoch fine-tuning curves (losses, Precision 0.9883, Recall 0.9271, mAP50 0.96878, mAP50-95 0.82902).</span>
+          <a class="lightbox-close" href="#card-fig2">[close]</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="zoom-fig3" class="lightbox">
+      <div class="lightbox-frame">
+        <img src="../assets/lab06/val_batch0_pred.jpg" alt="Validation batch predictions on custom geometric shapes">
+        <div class="lightbox-bar">
+          <span>Figure 3: Validation batch predictions across the 3 custom classes (circle, rectangle, triangle).</span>
+          <a class="lightbox-close" href="#card-fig3">[close]</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="zoom-fig4" class="lightbox">
+      <div class="lightbox-frame">
+        <img src="../assets/lab06/part4_prediction_1.jpg" alt="Fine-tuned YOLOv11n prediction on unseen synthetic test scene">
+        <div class="lightbox-bar">
+          <span>Figure 4: Unseen test scene prediction using best.pt weights achieving 0.97&ndash;1.00 confidence.</span>
+          <a class="lightbox-close" href="#card-fig4">[close]</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lab-nav">
+      <span><a href="lab05.html">&larr; Lab 05</a></span>
+      <span><a href="../index.html">index</a></span>
+      <span><a href="lab07.html">Lab 07 &rarr;</a></span>
+    </div>
+
+    <p class="page-end">CSST106 &middot; Computer Vision and Perception &middot; Aronic</p>
+  </main>
+</body>
+</html>

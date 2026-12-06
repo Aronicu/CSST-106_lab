@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 05: Facial Recognition using PCA (Eigenfaces) — CSST106</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <main id="content">
+    <p class="breadcrumb"><a href="../index.html">~/csst106</a> / lab05</p>
+    <h1>Lab 05: Facial Recognition using PCA (Eigenfaces)</h1>
+    <hr>
+    <p>Flatten and preprocess Labeled Faces in the Wild (LFW) portraits, extract top Eigenfaces via Principal Component Analysis, quantify variance retention against dimensionality compression, and train an RBF-SVM classifier with whitening ablation and failure/reconstruction analysis.</p>
+
+    <h2>Metadata &amp; Key Metrics</h2>
+    <table class="tbl-shw">
+      <tr><td>Module:</td><td><code>lab05_pca_eigenfaces</code> <span class="lab-meta">(Weeks 7&ndash;8)</span></td></tr>
+      <tr><td>Techniques:</td><td><code>fetch_lfw_people(min_faces_per_person=70, resize=0.4)</code>, 80/20 split (<code>random_state=42</code>), <code>PCA(n_components=150, svd_solver='randomized', whiten=True)</code>, auxiliary <code>PCA(svd_solver='full')</code>, <code>SVC(kernel='rbf', class_weight='balanced')</code></td></tr>
+      <tr><td>Libraries:</td><td>Python 3.14.10, scikit-learn 1.9.1, NumPy 2.5.4, Matplotlib 3.11.2</td></tr>
+      <tr><td>Metrics:</td><td>LFW subset: 1,288 samples, 7 classes, 50&times;37 px (1,850 features; 1,030 train / 258 test). <code>k=150</code> retains 94.56% variance (randomized) / 94.60% (full, 12.33&times; compression); thresholds: <code>k_80=34</code>, <code>k_90=85</code>, <code>k_95=160</code>, <code>k_99=386</code>. RBF-SVM accuracy: <code>PCA(150, whiten=True)</code> = 84.88% (macro F1 0.800, weighted F1 0.849, 39 errors) vs. <code>whiten=False</code> = 79.46% vs. Raw Pixels = 79.84% (4.5&times; slower fit, 10.5&times; slower predict). Sample 0 reconstruction PSNR: 20.83 dB (<code>k=10</code>) &rarr; 27.75 dB (<code>k=150</code>).</td></tr>
+      <tr><td>Report:</td><td><a href="../assets/reports/CSST106_Lab_Experiment_05_Report.pdf">CSST106_Lab_Experiment_05_Report.pdf</a></td></tr>
+    </table>
+
+    <h2>Methodology &amp; Highlights</h2>
+    <ul>
+      <li>Leakage-free train-only PCA fitting on the 1,030 training portraits (50&times;37 px flattened to 1,850 features) before projecting the 258-sample test split.</li>
+      <li>Empirical whitening ablation showing a +5.43 percentage-point accuracy gain (84.88% with <code>whiten=True</code> vs. 79.46% unwhitened) alongside 4.5&times; faster SVM fit and 10.5&times; faster prediction over raw pixels (79.84%).</li>
+      <li>Full-spectrum SVD variance sweep identifying exact component thresholds at 80% (34), 90% (85), 95% (160), and 99% (386) cumulative explained variance.</li>
+      <li>Margin-sorted failure inspection on misclassified test faces and progressive <code>k=10..150</code> reconstruction error maps (PSNR rising from 20.83 dB to 27.75 dB).</li>
+    </ul>
+
+    <h2>Output Figures</h2>
+    <div class="gallery">
+      <figure id="card-fig1" class="figure-item is-hero">
+        <a class="figure-link" href="#zoom-fig1">
+          <img class="figure-img" src="../assets/lab05/fig1_eigenfaces_top12.png" alt="Top 12 Eigenfaces extracted from LFW training faces">
+          <span class="figure-zoom">[zoom]</span>
+        </a>
+        <figcaption class="figure-caption">Figure 1: Top 12 Eigenfaces extracted via randomized PCA on 1,030 training LFW portraits (50&times;37 px).</figcaption>
+      </figure>
+
+      <figure id="card-fig2" class="figure-item">
+        <a class="figure-link" href="#zoom-fig2">
+          <img class="figure-img" src="../assets/lab05/fig3_cumulative_variance.png" alt="Cumulative explained variance curve across PCA components">
+          <span class="figure-zoom">[zoom]</span>
+        </a>
+        <figcaption class="figure-caption">Figure 2: Cumulative explained variance curve showing k=150 at 94.56% (12.33&times; compression) and k_80/90/95/99 thresholds.</figcaption>
+      </figure>
+
+      <figure id="card-fig3" class="figure-item">
+        <a class="figure-link" href="#zoom-fig3">
+          <img class="figure-img" src="../assets/lab05/fig4_confusion_and_whitening.png" alt="Confusion matrix and PCA whitening ablation comparison">
+          <span class="figure-zoom">[zoom]</span>
+        </a>
+        <figcaption class="figure-caption">Figure 3: RBF-SVM confusion matrix (84.88% accuracy, 39 errors) and whitening vs. raw-pixel ablation.</figcaption>
+      </figure>
+
+      <figure id="card-fig4" class="figure-item">
+        <a class="figure-link" href="#zoom-fig4">
+          <img class="figure-img" src="../assets/lab05/fig6_reconstruction_progression.png" alt="Progressive PCA face reconstruction from k=10 to k=150">
+          <span class="figure-zoom">[zoom]</span>
+        </a>
+        <figcaption class="figure-caption">Figure 4: Progressive subspace reconstruction from k=10 (20.83 dB PSNR) to k=150 (27.75 dB PSNR) with error maps.</figcaption>
+      </figure>
+    </div>
+
+    <div id="zoom-fig1" class="lightbox">
+      <div class="lightbox-frame">
+        <img src="../assets/lab05/fig1_eigenfaces_top12.png" alt="Top 12 Eigenfaces extracted from LFW training faces">
+        <div class="lightbox-bar">
+          <span>Figure 1: Top 12 Eigenfaces extracted via randomized PCA on 1,030 training LFW portraits (50&times;37 px).</span>
+          <a class="lightbox-close" href="#card-fig1">[close]</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="zoom-fig2" class="lightbox">
+      <div class="lightbox-frame">
+        <img src="../assets/lab05/fig3_cumulative_variance.png" alt="Cumulative explained variance curve across PCA components">
+        <div class="lightbox-bar">
+          <span>Figure 2: Cumulative explained variance curve showing k=150 at 94.56% (12.33&times; compression) and k_80/90/95/99 thresholds.</span>
+          <a class="lightbox-close" href="#card-fig2">[close]</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="zoom-fig3" class="lightbox">
+      <div class="lightbox-frame">
+        <img src="../assets/lab05/fig4_confusion_and_whitening.png" alt="Confusion matrix and PCA whitening ablation comparison">
+        <div class="lightbox-bar">
+          <span>Figure 3: RBF-SVM confusion matrix (84.88% accuracy, 39 errors) and whitening vs. raw-pixel ablation.</span>
+          <a class="lightbox-close" href="#card-fig3">[close]</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="zoom-fig4" class="lightbox">
+      <div class="lightbox-frame">
+        <img src="../assets/lab05/fig6_reconstruction_progression.png" alt="Progressive PCA face reconstruction from k=10 to k=150">
+        <div class="lightbox-bar">
+          <span>Figure 4: Progressive subspace reconstruction from k=10 (20.83 dB PSNR) to k=150 (27.75 dB PSNR) with error maps.</span>
+          <a class="lightbox-close" href="#card-fig4">[close]</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lab-nav">
+      <span><a href="lab04.html">&larr; Lab 04</a></span>
+      <span><a href="../index.html">index</a></span>
+      <span><a href="lab06.html">Lab 06 &rarr;</a></span>
+    </div>
+
+    <p class="page-end">CSST106 &middot; Computer Vision and Perception &middot; Aronic</p>
+  </main>
+</body>
+</html>

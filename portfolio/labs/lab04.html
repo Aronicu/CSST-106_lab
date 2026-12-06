@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 04: SURF Feature Detection — CSST106</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <main id="content">
+    <p class="breadcrumb"><a href="../index.html">~/csst106</a> / lab04</p>
+    <h1>Lab 04: SURF Feature Detection in Python Using OpenCV</h1>
+    <hr>
+    <p>Implement rotation-invariant SURF and upright U-SURF using integral images and Fast-Hessian box filters, sweep Hessian response thresholds, perform two-view BFMatcher and RANSAC homography estimation, and benchmark geometric accuracy and runtime against SIFT and ORB.</p>
+
+    <h2>Metadata &amp; Key Metrics</h2>
+    <table class="tbl-shw">
+      <tr>
+        <td>Module:</td>
+        <td><code>lab04_surf_feature_detection</code> <span class="lab-meta">(Week 6)</span></td>
+      </tr>
+      <tr>
+        <td>Techniques:</td>
+        <td><code>cv2.integral</code>, custom vectorized <code>BaySURF</code> (<code>surf_core.py</code>: Fast-Hessian <code>det(H) = Dxx*Dyy - (0.9*Dxy)^2</code>, 4 octaves &times; 3 layers, 3&times;3&times;3 NMS + 3D quadratic refinement, 60&deg; Haar orientation, 64-D descriptor), <code>cv2.SIFT_create</code>, <code>cv2.ORB_create</code>, <code>cv2.BFMatcher</code>, Lowe ratio (<code>0.75</code>), <code>cv2.findHomography</code> (RANSAC <code>4.0 px</code>)</td>
+      </tr>
+      <tr>
+        <td>Libraries:</td>
+        <td>Python 3.14.10, OpenCV 5.0.0, NumPy 2.5.4, Matplotlib 3.11.2</td>
+      </tr>
+      <tr>
+        <td>Metrics:</td>
+        <td>At <code>T=400</code> on <code>scene_base.png</code> (<code>800&times;600</code>): SURF/U-SURF <code>377</code> kps (64-D), SIFT <code>1,014</code> (128-D), ORB <code>1,000</code> (256-bit); threshold sweep <code>100 &rarr; 1600</code> monotonically reduces kps <code>1,162 &rarr; 32</code>. Viewpoint (<code>0&deg;, ~0.88&times;</code>): SURF <code>109</code> inliers (<code>72.19%</code>, grid RMSE <code>0.192 px</code>), U-SURF <code>178</code> (<code>88.12%</code>, <code>0.545 px</code>), SIFT <code>401</code> (<code>0.119 px</code>), ORB <code>290</code> (<code>0.149 px</code>). Rotated (<code>35&deg;, 0.92&times;</code>): SURF holds <code>49</code> inliers (grid RMSE <code>0.556 px</code>, corner RMSE <code>0.964 px</code>) while U-SURF collapses to <code>9</code> inliers (grid RMSE <code>274.313 px</code>, corner RMSE <code>457.852 px</code>). Latency: ORB <code>5.49 ms</code>, SIFT <code>38.87 ms</code>, U-SURF <code>292.52 ms</code>, SURF <code>370.24 ms</code> (<code>1.266&times;</code> U-SURF speedup).</td>
+      </tr>
+      <tr>
+        <td>Report:</td>
+        <td><a href="../assets/reports/CSST106_Lab_Experiment_04_Report.pdf">CSST106_Lab_Experiment_04_Report.pdf</a></td>
+      </tr>
+    </table>
+
+    <h2>Methodology &amp; Highlights</h2>
+    <ul>
+      <li>Probed <code>cv2.xfeatures2d.SURF_create</code> to document OpenCV 5.0.0's exclusion of patented nonfree modules and fell back to a vectorized Bay et al. (2006/2008) <code>BaySURF</code> implementation returning native <code>cv2.KeyPoint</code> objects.</li>
+      <li>Constructed a 4-octave &times; 3-layer box-filter scale space over <code>cv2.integral</code> images with 3&times;3&times;3 non-maximum suppression and 3D quadratic sub-pixel/sub-scale refinement.</li>
+      <li>Assigned dominant orientations using 60&deg; sliding-window Haar wavelet responses and built 64-D descriptors, achieving a <code>1.266&times;</code> speedup when skipping orientation assignment in U-SURF (<code>292.52 ms</code> vs. <code>370.24 ms</code>).</li>
+      <li>Verified rotation invariance under a <code>35&deg;, 0.92&times;</code> transform: SURF retained <code>49</code> RANSAC inliers (grid RMSE <code>0.556 px</code>, corner RMSE <code>0.964 px</code>) while upright U-SURF collapsed to <code>9</code> inliers (<code>274.313 px</code> grid RMSE).</li>
+      <li>Benchmarked keypoint density, Lowe ratio (<code>0.75</code>) + RANSAC (<code>4.0 px</code>) homography accuracy, and runtime against OpenCV SIFT (<code>38.87 ms</code>) and ORB (<code>5.49 ms</code>).</li>
+    </ul>
+
+    <h2>Output Figures</h2>
+    <div class="gallery">
+      <figure id="card-fig1" class="figure-item is-hero">
+        <a class="figure-link" href="#zoom-fig1">
+          <img class="figure-img" src="../assets/lab04/fig6_surf_vs_usurf_rotation.png" alt="SURF vs upright U-SURF under 35-degree rotated viewpoint homography test">
+          <span class="figure-zoom">[zoom]</span>
+        </a>
+        <figcaption class="figure-caption">Figure 1: Rotation invariance test (<code>35&deg;, 0.92&times;</code>) showing SURF holding <code>49</code> RANSAC inliers (<code>0.556 px</code> grid RMSE) while upright U-SURF collapses to <code>9</code> inliers.</figcaption>
+      </figure>
+
+      <figure id="card-fig2" class="figure-item">
+        <a class="figure-link" href="#zoom-fig2">
+          <img class="figure-img" src="../assets/lab04/fig1_surf_keypoints_rich.png" alt="Rich SURF keypoints showing scale circles and dominant orientations on scene_base.png">
+          <span class="figure-zoom">[zoom]</span>
+        </a>
+        <figcaption class="figure-caption">Figure 2: Rich SURF keypoints on <code>scene_base.png</code> (<code>800&times;600</code>) showing scale circles and dominant Haar orientations (<code>377</code> keypoints at <code>T=400</code>).</figcaption>
+      </figure>
+
+      <figure id="card-fig3" class="figure-item">
+        <a class="figure-link" href="#zoom-fig3">
+          <img class="figure-img" src="../assets/lab04/fig3_surf_feature_matching.png" alt="Two-view SURF feature matching with BFMatcher and RANSAC homography inliers">
+          <span class="figure-zoom">[zoom]</span>
+        </a>
+        <figcaption class="figure-caption">Figure 3: Two-view SURF feature matching via <code>BFMatcher</code>, <code>0.75</code> Lowe ratio test, and <code>4.0 px</code> RANSAC homography estimation.</figcaption>
+      </figure>
+
+      <figure id="card-fig4" class="figure-item">
+        <a class="figure-link" href="#zoom-fig4">
+          <img class="figure-img" src="../assets/lab04/fig4_detector_comparison_keypoints.png" alt="Keypoint detection comparison across SURF, SIFT, and ORB">
+          <span class="figure-zoom">[zoom]</span>
+        </a>
+        <figcaption class="figure-caption">Figure 4: Keypoint detection comparison on <code>scene_base.png</code> across SURF (<code>377</code>), SIFT (<code>1,014</code>), and ORB (<code>1,000</code>).</figcaption>
+      </figure>
+    </div>
+
+    <div id="zoom-fig1" class="lightbox">
+      <div class="lightbox-frame">
+        <img src="../assets/lab04/fig6_surf_vs_usurf_rotation.png" alt="SURF vs upright U-SURF under 35-degree rotated viewpoint homography test">
+        <div class="lightbox-bar">
+          <span>Figure 1: Rotation invariance test (<code>35&deg;, 0.92&times;</code>) showing SURF holding <code>49</code> RANSAC inliers (<code>0.556 px</code> grid RMSE) while upright U-SURF collapses to <code>9</code> inliers.</span>
+          <a class="lightbox-close" href="#card-fig1">[close]</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="zoom-fig2" class="lightbox">
+      <div class="lightbox-frame">
+        <img src="../assets/lab04/fig1_surf_keypoints_rich.png" alt="Rich SURF keypoints showing scale circles and dominant orientations on scene_base.png">
+        <div class="lightbox-bar">
+          <span>Figure 2: Rich SURF keypoints on <code>scene_base.png</code> (<code>800&times;600</code>) showing scale circles and dominant Haar orientations (<code>377</code> keypoints at <code>T=400</code>).</span>
+          <a class="lightbox-close" href="#card-fig2">[close]</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="zoom-fig3" class="lightbox">
+      <div class="lightbox-frame">
+        <img src="../assets/lab04/fig3_surf_feature_matching.png" alt="Two-view SURF feature matching with BFMatcher and RANSAC homography inliers">
+        <div class="lightbox-bar">
+          <span>Figure 3: Two-view SURF feature matching via <code>BFMatcher</code>, <code>0.75</code> Lowe ratio test, and <code>4.0 px</code> RANSAC homography estimation.</span>
+          <a class="lightbox-close" href="#card-fig3">[close]</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="zoom-fig4" class="lightbox">
+      <div class="lightbox-frame">
+        <img src="../assets/lab04/fig4_detector_comparison_keypoints.png" alt="Keypoint detection comparison across SURF, SIFT, and ORB">
+        <div class="lightbox-bar">
+          <span>Figure 4: Keypoint detection comparison on <code>scene_base.png</code> across SURF (<code>377</code>), SIFT (<code>1,014</code>), and ORB (<code>1,000</code>).</span>
+          <a class="lightbox-close" href="#card-fig4">[close]</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lab-nav">
+      <span><a href="lab03.html">&larr; Lab 03</a></span>
+      <span><a href="../index.html">index</a></span>
+      <span><a href="lab05.html">Lab 05 &rarr;</a></span>
+    </div>
+
+    <p class="page-end">CSST106 &middot; Computer Vision and Perception &middot; Aronic</p>
+  </main>
+</body>
+</html>

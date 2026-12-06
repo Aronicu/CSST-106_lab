@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 03: Histogram Equalization &amp; Contrast — CSST106</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <main id="content">
+    <p class="breadcrumb"><a href="../index.html">~/csst106</a> / lab03</p>
+    <h1>Lab 03: Histogram Equalization and Contrast Adjustment</h1>
+    <hr>
+    <p>Analyze intensity histograms and cumulative distribution functions (CDFs), apply global histogram equalization across grayscale and color spaces (YUV/HSV versus naive BGR), compare linear contrast stretching against CLAHE, and evaluate local shadow and highlight recovery under uneven illumination.</p>
+
+    <h2>Metadata &amp; Key Metrics</h2>
+    <table class="tbl-shw">
+      <tr>
+        <td>Module:</td>
+        <td><code>lab03_histogram_equalization</code> <span class="lab-meta">(Weeks 4–5)</span></td>
+      </tr>
+      <tr>
+        <td>Techniques:</td>
+        <td><code>cv2.calcHist</code>, <code>cv2.equalizeHist</code>, YUV (<code>Y</code>) &amp; HSV (<code>V</code>) luminance-preserving HE, <code>float32</code> min-max &amp; 2–98% percentile stretch, <code>cv2.convertScaleAbs</code> (<code>alpha=2.4</code>, <code>beta=-148</code>), <code>cv2.createCLAHE</code> sweep</td>
+      </tr>
+      <tr>
+        <td>Libraries:</td>
+        <td>Python 3.14.10, OpenCV 5.0.0, NumPy 2.5.4, Matplotlib 3.11.2</td>
+      </tr>
+      <tr>
+        <td>Metrics:</td>
+        <td>3 scenes (<code>640&times;960</code>): on <code>low_contrast_gray.png</code>, Global HE expands <code>[70, 150]</code> &rarr; <code>[0, 255]</code> (Michelson <code>0.3636</code> &rarr; <code>1.0000</code>) but amplifies flat-noise std <code>1.83</code> &rarr; <code>22.08</code> (<code>12.1&times;</code>), while CLAHE <code>(2.0, 8&times;8)</code> raises Shannon entropy <code>5.48</code> &rarr; <code>6.51</code> bits with noise std <code>5.65</code>; on <code>low_contrast_color.png</code>, naive BGR HE causes <code>22.62&deg;</code> mean hue shift vs. <code>1.14&deg;</code> (HSV-V), <code>1.78&deg;</code> (YUV-CLAHE), and <code>3.37&deg;</code> (YUV-HE); on <code>uneven_lighting_gray.png</code>, CLAHE improves shadow ROI entropy <code>4.42</code> &rarr; <code>5.34</code> bits in <code>0.3522 ms</code>.</td>
+      </tr>
+      <tr>
+        <td>Report:</td>
+        <td><a href="../assets/reports/CSST106_Lab_Experiment_03_Report.pdf">CSST106_Lab_Experiment_03_Report.pdf</a></td>
+      </tr>
+    </table>
+
+    <h2>Methodology &amp; Highlights</h2>
+    <ul>
+      <li>Pre-cast inputs to <code>float32</code> before linear min-max and 2–98% percentile contrast stretching to prevent NumPy 2.x <code>uint8</code> integer underflow.</li>
+      <li>Evaluated color preservation using a circular hue-shift metric on chromatic pixels (<code>S &gt; 20</code>): naive per-channel BGR HE shifted hue by <code>22.62&deg;</code> compared to <code>1.14&deg;</code> (HSV-V), <code>1.78&deg;</code> (YUV-CLAHE), and <code>3.37&deg;</code> (YUV-HE).</li>
+      <li>Quantified flat-region noise amplification under Global HE (<code>12.1&times;</code> std rise from <code>1.83</code> to <code>22.08</code>) versus clip-limited adaptive equalization with CLAHE (<code>5.65</code> std, <code>6.51</code> bits Shannon entropy).</li>
+      <li>Executed a 12-configuration CLAHE grid-size and clip-limit parameter sweep and verified shadow ROI recovery on uneven illumination (<code>4.42</code> &rarr; <code>5.34</code> bits in <code>0.3522 ms</code>).</li>
+    </ul>
+
+    <h2>Output Figures</h2>
+    <div class="gallery">
+      <figure id="card-fig1" class="figure-item is-hero">
+        <a class="figure-link" href="#zoom-fig1">
+          <img class="figure-img" src="../assets/lab03/fig2_color_he_yuv_hsv.png" alt="Color histogram equalization comparison across naive BGR, YUV-Y, HSV-V, and YUV-CLAHE">
+          <span class="figure-zoom">[zoom]</span>
+        </a>
+        <figcaption class="figure-caption">Figure 1: Color histogram equalization on <code>low_contrast_color.png</code> comparing naive BGR HE (<code>22.62&deg;</code> hue shift) against YUV-Y, HSV-V, and YUV-CLAHE.</figcaption>
+      </figure>
+
+      <figure id="card-fig2" class="figure-item">
+        <a class="figure-link" href="#zoom-fig2">
+          <img class="figure-img" src="../assets/lab03/fig1_grayscale_he_and_histograms.png" alt="Grayscale histogram equalization with intensity histograms and CDFs">
+          <span class="figure-zoom">[zoom]</span>
+        </a>
+        <figcaption class="figure-caption">Figure 2: Grayscale global histogram equalization expanding <code>[70, 150]</code> to <code>[0, 255]</code> with intensity histograms and CDF curves.</figcaption>
+      </figure>
+
+      <figure id="card-fig3" class="figure-item">
+        <a class="figure-link" href="#zoom-fig3">
+          <img class="figure-img" src="../assets/lab03/fig4_uneven_illumination_and_noise_zoom.png" alt="Uneven illumination shadow recovery and flat-region noise zoom comparison">
+          <span class="figure-zoom">[zoom]</span>
+        </a>
+        <figcaption class="figure-caption">Figure 3: Shadow/highlight recovery on <code>uneven_lighting_gray.png</code> and zoomed flat-region noise amplification comparison.</figcaption>
+      </figure>
+
+      <figure id="card-fig4" class="figure-item">
+        <a class="figure-link" href="#zoom-fig4">
+          <img class="figure-img" src="../assets/lab03/fig5_clahe_parameter_sweep.png" alt="12-configuration CLAHE clip limit and tile grid parameter sweep">
+          <span class="figure-zoom">[zoom]</span>
+        </a>
+        <figcaption class="figure-caption">Figure 4: Twelve-configuration CLAHE parameter sweep across clip limits and tile grid dimensions.</figcaption>
+      </figure>
+    </div>
+
+    <div id="zoom-fig1" class="lightbox">
+      <div class="lightbox-frame">
+        <img src="../assets/lab03/fig2_color_he_yuv_hsv.png" alt="Color histogram equalization comparison across naive BGR, YUV-Y, HSV-V, and YUV-CLAHE">
+        <div class="lightbox-bar">
+          <span>Figure 1: Color histogram equalization on <code>low_contrast_color.png</code> comparing naive BGR HE (<code>22.62&deg;</code> hue shift) against YUV-Y, HSV-V, and YUV-CLAHE.</span>
+          <a class="lightbox-close" href="#card-fig1">[close]</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="zoom-fig2" class="lightbox">
+      <div class="lightbox-frame">
+        <img src="../assets/lab03/fig1_grayscale_he_and_histograms.png" alt="Grayscale histogram equalization with intensity histograms and CDFs">
+        <div class="lightbox-bar">
+          <span>Figure 2: Grayscale global histogram equalization expanding <code>[70, 150]</code> to <code>[0, 255]</code> with intensity histograms and CDF curves.</span>
+          <a class="lightbox-close" href="#card-fig2">[close]</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="zoom-fig3" class="lightbox">
+      <div class="lightbox-frame">
+        <img src="../assets/lab03/fig4_uneven_illumination_and_noise_zoom.png" alt="Uneven illumination shadow recovery and flat-region noise zoom comparison">
+        <div class="lightbox-bar">
+          <span>Figure 3: Shadow/highlight recovery on <code>uneven_lighting_gray.png</code> and zoomed flat-region noise amplification comparison.</span>
+          <a class="lightbox-close" href="#card-fig3">[close]</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="zoom-fig4" class="lightbox">
+      <div class="lightbox-frame">
+        <img src="../assets/lab03/fig5_clahe_parameter_sweep.png" alt="12-configuration CLAHE clip limit and tile grid parameter sweep">
+        <div class="lightbox-bar">
+          <span>Figure 4: Twelve-configuration CLAHE parameter sweep across clip limits and tile grid dimensions.</span>
+          <a class="lightbox-close" href="#card-fig4">[close]</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lab-nav">
+      <span><a href="lab02.html">&larr; Lab 02</a></span>
+      <span><a href="../index.html">index</a></span>
+      <span><a href="lab04.html">Lab 04 &rarr;</a></span>
+    </div>
+
+    <p class="page-end">CSST106 &middot; Perception and Computer Vision &middot; Aronic</p>
+  </main>
+</body>
+</html>
