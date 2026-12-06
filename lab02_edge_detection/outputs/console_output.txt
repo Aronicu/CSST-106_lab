@@ -1,0 +1,43 @@
+==========================================================================
+CSST106 LAB EXERCISE 3 (EXPERIMENT 02): EDGE DETECTION (SOBEL & CANNY)
+==========================================================================
+
+1. Grayscale Input Loaded: C:\Users\AronicMoe\Documents\Projects\CSST-106_Lab\lab02_edge_detection\input.jpg
+   Shape : (800, 1200) (1200W x 800H) | Pixels: 960,000
+   Dtype : uint8 | File size: 335,797 bytes
+
+2. Gaussian Blur Applied: cv2.GaussianBlur(img, (3, 3), 0)
+   Input std=46.0913 -> Blurred std=44.7481 (high-frequency noise smoothed prior to differentiation)
+
+3. Sobel Edge Detection (ksize=3, CV_64F):
+   |Gx| stats : min=0.00, max=593.00, mean=13.36, std=42.32, p95=55.00, p99=232.00
+   |Gy| stats : min=0.00, max=520.00, mean=19.32, std=56.79, p95=95.00, p99=300.00
+   |G|  stats : min=0.00, max=599.35, mean=28.83, std=68.82, p95=151.00, p99=410.05
+
+4. Edge Pixel Counts, Density & Connected Components:
+   Sobel |G| > 0 (all non-zero): 950,945 px ( 99.06%) | components=    1 | contours=8,147
+   Sobel |G| > 50              : 121,778 px ( 12.69%) | components=  496 | contours=1,149
+   Sobel |G| > 100             :  68,526 px (  7.14%) | components=  655 | contours=  861
+   Sobel |G| > 150             :  48,277 px (  5.03%) | components=   82 | contours=  262
+   Canny (100, 200)            :  22,304 px (  2.32%) | components=   71 | contours=  130
+
+5. Blur vs. No-Blur Effect:
+   Canny (100,200) : 36,738 px (no blur) -> 22,304 px (3x3 blur) | delta=-14,434 px (-39.29%)
+   Sobel |G| > 100 : 78,376 px (no blur) -> 68,526 px (3x3 blur) | delta=-9,850 px (-12.57%)
+   Sobel |G| > 50  : 106,155 px (no blur) -> 121,778 px (3x3 blur) | delta=+15,623 px (+14.72%)
+   Sobel Mean |G|  : 38.38 (no blur) -> 28.83 (3x3 blur)
+
+6. Canny Threshold Ablation:
+   Canny (50, 100)   :  43,991 px ( 4.58%) | components=  198 | contours=  281
+   Canny (100, 200)  :  22,304 px ( 2.32%) | components=   71 | contours=  130
+   Canny (150, 300)  :  19,351 px ( 2.02%) | components=   60 | contours=  112
+
+7. Average Execution Times (20 runs):
+   GaussianBlur (3x3)       : 0.2790 ms
+   Sobel (Gx, Gy, mag)      : 7.6604 ms
+   Full Sobel Pipeline      : 7.9394 ms
+   Canny (100, 200)         : 1.8960 ms
+   Full Canny Pipeline      : 2.1750 ms
+
+Saved 6 raw PNGs and 5 figures (200 DPI) to: C:\Users\AronicMoe\Documents\Projects\CSST-106_Lab\lab02_edge_detection\outputs
+Saved metrics JSON to: C:\Users\AronicMoe\Documents\Projects\CSST-106_Lab\lab02_edge_detection\outputs\results.json

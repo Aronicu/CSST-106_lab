@@ -1,0 +1,192 @@
+{
+  "input_image": {
+    "path": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab02_edge_detection\\input.jpg",
+    "height": 800,
+    "width": 1200,
+    "total_pixels": 960000,
+    "dtype": "uint8",
+    "file_size_bytes": 335797
+  },
+  "environment": {
+    "python": "3.14.10",
+    "opencv": "5.0.0",
+    "numpy": "2.5.4",
+    "matplotlib": "3.11.2"
+  },
+  "sobel_stats": {
+    "sobel_x_signed": {
+      "min": -515.0,
+      "max": 593.0,
+      "mean": 0.1306,
+      "std": 44.3734
+    },
+    "sobel_x_abs": {
+      "min": 0.0,
+      "max": 593.0,
+      "mean": 13.3566,
+      "std": 42.3156,
+      "p95": 55.0,
+      "p99": 232.0
+    },
+    "sobel_y_signed": {
+      "min": -520.0,
+      "max": 520.0,
+      "mean": -0.354,
+      "std": 59.9813
+    },
+    "sobel_y_abs": {
+      "min": 0.0,
+      "max": 520.0,
+      "mean": 19.3161,
+      "std": 56.7871,
+      "p95": 95.0,
+      "p99": 300.0
+    },
+    "sobel_magnitude": {
+      "min": 0.0,
+      "max": 599.348,
+      "mean": 28.8293,
+      "std": 68.8169,
+      "p95": 151.0033,
+      "p99": 410.0471
+    },
+    "sobel_no_blur_magnitude": {
+      "min": 0.0,
+      "max": 778.636,
+      "mean": 38.3843,
+      "std": 89.8325,
+      "p95": 168.0119,
+      "p99": 544.6119
+    }
+  },
+  "edge_counts_and_density": {
+    "sobel_nonzero": {
+      "edge_pixels": 950945,
+      "density_pct": 99.0568,
+      "connected_components": 1,
+      "contour_count": 8147
+    },
+    "sobel_gt_50": {
+      "edge_pixels": 121778,
+      "density_pct": 12.6852,
+      "connected_components": 496,
+      "contour_count": 1149
+    },
+    "sobel_gt_100": {
+      "edge_pixels": 68526,
+      "density_pct": 7.1381,
+      "connected_components": 655,
+      "contour_count": 861
+    },
+    "sobel_gt_150": {
+      "edge_pixels": 48277,
+      "density_pct": 5.0289,
+      "connected_components": 82,
+      "contour_count": 262
+    },
+    "canny_100_200": {
+      "edge_pixels": 22304,
+      "density_pct": 2.3233,
+      "connected_components": 71,
+      "contour_count": 130
+    }
+  },
+  "blur_vs_no_blur": {
+    "canny_no_blur": {
+      "edge_pixels": 36738,
+      "density_pct": 3.8269,
+      "connected_components": 286,
+      "contour_count": 393
+    },
+    "canny_with_blur": {
+      "edge_pixels": 22304,
+      "density_pct": 2.3233,
+      "connected_components": 71,
+      "contour_count": 130
+    },
+    "canny_delta_pixels": -14434,
+    "canny_delta_pct": -39.29,
+    "sobel_gt_50_no_blur": {
+      "edge_pixels": 106155,
+      "density_pct": 11.0578,
+      "connected_components": 743,
+      "contour_count": 1779
+    },
+    "sobel_gt_50_with_blur": {
+      "edge_pixels": 121778,
+      "density_pct": 12.6852,
+      "connected_components": 496,
+      "contour_count": 1149
+    },
+    "sobel_gt_50_delta_pixels": 15623,
+    "sobel_gt_50_delta_pct": 14.72,
+    "sobel_gt_100_no_blur": {
+      "edge_pixels": 78376,
+      "density_pct": 8.1642,
+      "connected_components": 846,
+      "contour_count": 1140
+    },
+    "sobel_gt_100_with_blur": {
+      "edge_pixels": 68526,
+      "density_pct": 7.1381,
+      "connected_components": 655,
+      "contour_count": 861
+    },
+    "sobel_gt_100_delta_pixels": -9850,
+    "sobel_gt_100_delta_pct": -12.57,
+    "sobel_mean_no_blur": 38.3843,
+    "sobel_mean_with_blur": 28.8293
+  },
+  "canny_threshold_ablation": {
+    "canny_50_100": {
+      "edge_pixels": 43991,
+      "density_pct": 4.5824,
+      "connected_components": 198,
+      "contour_count": 281
+    },
+    "canny_100_200": {
+      "edge_pixels": 22304,
+      "density_pct": 2.3233,
+      "connected_components": 71,
+      "contour_count": 130
+    },
+    "canny_150_300": {
+      "edge_pixels": 19351,
+      "density_pct": 2.0157,
+      "connected_components": 60,
+      "contour_count": 112
+    }
+  },
+  "timings_ms_20_runs": {
+    "runs": 20,
+    "gaussian_blur_3x3_ms": 0.279,
+    "sobel_gx_gy_magnitude_ms": 7.6604,
+    "sobel_pipeline_total_ms": 7.9394,
+    "canny_100_200_ms": 1.896,
+    "canny_pipeline_total_ms": 2.175
+  },
+  "scanline_y": 350,
+  "zoom_roi": {
+    "x1": 435,
+    "y1": 185,
+    "x2": 645,
+    "y2": 345
+  },
+  "outputs": {
+    "raw_images": [
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab02_edge_detection\\outputs\\01_original_gray.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab02_edge_detection\\outputs\\02_gaussian_blur.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab02_edge_detection\\outputs\\03_sobel_x.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab02_edge_detection\\outputs\\04_sobel_y.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab02_edge_detection\\outputs\\05_sobel_magnitude.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab02_edge_detection\\outputs\\06_canny_100_200.png"
+    ],
+    "figures": {
+      "fig1": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab02_edge_detection\\outputs\\fig1_required_side_by_side.png",
+      "fig2": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab02_edge_detection\\outputs\\fig2_sobel_directional_gradients.png",
+      "fig3": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab02_edge_detection\\outputs\\fig3_gaussian_blur_effect.png",
+      "fig4": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab02_edge_detection\\outputs\\fig4_canny_thresholds_and_zoom.png",
+      "fig5": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab02_edge_detection\\outputs\\fig5_scanline_and_metrics.png"
+    }
+  }
+}
