@@ -1,0 +1,189 @@
+{
+  "input_image": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab01_images\\assets\\sample_color.png",
+  "environment": {
+    "python": "3.14.10",
+    "opencv": "5.0.0",
+    "numpy": "2.5.4",
+    "matplotlib": "3.11.2"
+  },
+  "part1": {
+    "original_shape": [
+      800,
+      1200,
+      3
+    ],
+    "height": 800,
+    "width": 1200,
+    "channels": 3,
+    "dtype": "uint8",
+    "total_pixels": 960000,
+    "total_elements": 2880000,
+    "memory_bytes": 2880000,
+    "color_order": "BGR",
+    "grayscale_shape": [
+      800,
+      1200
+    ],
+    "grayscale_dtype": "uint8",
+    "grayscale_memory_bytes": 960000,
+    "sampled_pixels": [
+      {
+        "label": "Image Center",
+        "y": 400,
+        "x": 600,
+        "bgr": [
+          68,
+          101,
+          138
+        ],
+        "rgb": [
+          138,
+          101,
+          68
+        ],
+        "grayscale": 108
+      },
+      {
+        "label": "Red Apple",
+        "y": 525,
+        "x": 480,
+        "bgr": [
+          18,
+          17,
+          146
+        ],
+        "rgb": [
+          146,
+          17,
+          18
+        ],
+        "grayscale": 56
+      },
+      {
+        "label": "Green Lime",
+        "y": 575,
+        "x": 690,
+        "bgr": [
+          24,
+          129,
+          27
+        ],
+        "rgb": [
+          27,
+          129,
+          24
+        ],
+        "grayscale": 87
+      },
+      {
+        "label": "Blue Bowl",
+        "y": 545,
+        "x": 875,
+        "bgr": [
+          134,
+          53,
+          15
+        ],
+        "rgb": [
+          15,
+          53,
+          134
+        ],
+        "grayscale": 51
+      }
+    ],
+    "modified_pixel": {
+      "y": 525,
+      "x": 480,
+      "before_bgr": [
+        18,
+        17,
+        146
+      ],
+      "after_bgr": [
+        255,
+        255,
+        0
+      ],
+      "zoom_window": {
+        "y1": 515,
+        "y2": 536,
+        "x1": 470,
+        "x2": 491,
+        "size": "21x21"
+      }
+    }
+  },
+  "part2": {
+    "roi": {
+      "y1": 340,
+      "y2": 630,
+      "x1": 335,
+      "x2": 605,
+      "slice_expr": "img[340:630, 335:605]",
+      "shape": [
+        290,
+        270,
+        3
+      ]
+    },
+    "resize_small": {
+      "scale": 0.5,
+      "interpolation": "cv2.INTER_AREA",
+      "target_size_wh": [
+        600,
+        400
+      ],
+      "shape": [
+        400,
+        600,
+        3
+      ]
+    },
+    "resize_large": {
+      "scale": 1.5,
+      "interpolation": "cv2.INTER_CUBIC",
+      "target_size_wh": [
+        1800,
+        1200
+      ],
+      "shape": [
+        1200,
+        1800,
+        3
+      ]
+    },
+    "rotate_90_cw": {
+      "operation": "cv2.ROTATE_90_CLOCKWISE",
+      "original_shape": [
+        800,
+        1200,
+        3
+      ],
+      "rotated_shape": [
+        1200,
+        800,
+        3
+      ]
+    }
+  },
+  "outputs": {
+    "raw_images": [
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab01_images\\outputs\\01_original.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab01_images\\outputs\\02_grayscale.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab01_images\\outputs\\03_pixel_modified.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab01_images\\outputs\\04_roi_cropped.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab01_images\\outputs\\05_resized_small.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab01_images\\outputs\\06_resized_large.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab01_images\\outputs\\07_rotated_90cw.png"
+    ],
+    "figures": {
+      "fig1": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab01_images\\outputs\\fig1_original_and_bgr_channels.png",
+      "fig2": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab01_images\\outputs\\fig2_original_vs_grayscale.png",
+      "fig3": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab01_images\\outputs\\fig3_pixel_inspection_modification.png",
+      "fig4": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab01_images\\outputs\\fig4_roi_crop.png",
+      "fig5": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab01_images\\outputs\\fig5_resize_comparison.png",
+      "fig6": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab01_images\\outputs\\fig6_rotation_90.png"
+    }
+  }
+}

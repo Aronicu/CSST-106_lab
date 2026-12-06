@@ -1,0 +1,41 @@
+========================================================================
+CSST106 LAB EXPERIMENT 01: INTRODUCTION TO COMPUTER VISION (OPENCV)
+========================================================================
+
+--- PART 1: UNDERSTANDING DIGITAL IMAGES ---
+Loaded image: C:\Users\AronicMoe\Documents\Projects\CSST-106_Lab\lab01_images\assets\sample_color.png
+img.shape   : (800, 1200, 3) -> (height=800, width=1200, channels=3)
+img.dtype   : uint8 (unsigned 8-bit integer, intensity range 0-255)
+Total pixels: 960,000 (1200 x 800)
+Total values: 2,880,000 (960,000 pixels x 3 channels)
+Memory size : 2,880,000 bytes (2.75 MB)
+Color order : OpenCV loads color images in BGR (Blue, Green, Red) order by default,
+              NOT RGB. Index 0 = Blue, Index 1 = Green, Index 2 = Red. Always convert
+              BGR -> RGB with cv2.cvtColor(img, cv2.COLOR_BGR2RGB) before Matplotlib display.
+
+Grayscale conversion: cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+gray.shape  : (800, 1200) -> (height=800, width=1200) [2D single-channel]
+gray.dtype  : uint8 | Memory size: 960,000 bytes (0.92 MB)
+
+Pixel Inspection at 4 Coordinates (y, x):
+  Image Center   (y=400, x=600) -> BGR=[68, 101, 138] | RGB=[138, 101, 68] | Gray=108
+  Red Apple      (y=525, x=480) -> BGR=[18, 17, 146] | RGB=[146, 17, 18] | Gray=56
+  Green Lime     (y=575, x=690) -> BGR=[24, 129, 27] | RGB=[27, 129, 24] | Gray=87
+  Blue Bowl      (y=545, x=875) -> BGR=[134, 53, 15] | RGB=[15, 53, 134] | Gray=51
+
+Single-Pixel Color Modification at (y=525, x=480):
+  Before: BGR=[18, 17, 146] (Red-dominant apple surface)
+  After : BGR=[255, 255, 0] (Pure Cyan: B=255, G=255, R=0)
+
+--- PART 2: BASIC IMAGE OPERATIONS ---
+ROI Cropping: img[340:630, 335:605]
+  roi.shape : (290, 270, 3) -> (height=290, width=270, channels=3)
+
+Resizing:
+  50% Downscale (cv2.INTER_AREA) : target=(600, 400) -> shape=(400, 600, 3)
+  150% Upscale  (cv2.INTER_CUBIC): target=(1800, 1200) -> shape=(1200, 1800, 3)
+
+Rotation (cv2.ROTATE_90_CLOCKWISE):
+  Original shape: (800, 1200, 3) -> Rotated shape: (1200, 800, 3) (height and width swapped: 800x1200 -> 1200x800)
+
+Saved 7 raw images and 6 figures (200 DPI) to: C:\Users\AronicMoe\Documents\Projects\CSST-106_Lab\lab01_images\outputs
