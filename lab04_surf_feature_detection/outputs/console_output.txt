@@ -1,0 +1,45 @@
+========================================================================
+CSST106 Lab Exercise 4: SURF Feature Detection in Python using OpenCV
+========================================================================
+Environment: Python 3.14.10 | OpenCV 5.0.0 | NumPy 2.5.4 | Matplotlib 3.11.2
+
+[Runtime Probe] cv2.xfeatures2d.SURF_create available: False
+  Detail: AttributeError: module 'cv2' has no attribute 'xfeatures2d'
+  Note: OpenCV 5.0.0 standard wheel excludes the patented nonfree xfeatures2d SURF module (cv2.xfeatures2d.SURF_create unavailable). Falling back to vectorized Bay et al. (2006/2008) Fast-Hessian + Haar SURF.
+
+[Step 1] Loaded grayscale scenes: base=800x600, viewpoint=800x600, rotated=800x600
+
+[Step 2] SURF (hessianThreshold=400): 377 keypoints, descriptors=(377, 64) float32
+         U-SURF (hessianThreshold=400): 377 keypoints, descriptors=(377, 64) float32
+         SIFT: 1014 keypoints, descriptors=(1014, 128) float32
+         ORB (nfeatures=1000): 1000 keypoints, descriptors=(1000, 32) uint8
+
+[Hessian Threshold Sweep on scene_base.png]
+  T= 100 -> SURF=1162 kps ( 593.3 ms), U-SURF=1162 kps ( 475.9 ms), mean_resp=  423.5
+  T= 200 -> SURF= 687 kps ( 421.4 ms), U-SURF= 687 kps ( 349.2 ms), mean_resp=  611.6
+  T= 400 -> SURF= 377 kps ( 326.3 ms), U-SURF= 377 kps ( 305.1 ms), mean_resp=  873.5
+  T= 800 -> SURF= 118 kps ( 284.4 ms), U-SURF= 118 kps ( 259.5 ms), mean_resp= 1452.6
+  T=1600 -> SURF=  32 kps ( 251.9 ms), U-SURF=  32 kps ( 255.5 ms), mean_resp= 2395.9
+  Monotonic keypoint decrease verified: SURF=True, U-SURF=True
+
+[Feature Matching — Pair A: scene_base -> scene_viewpoint (0 deg, ~0.88x)]
+  SURF  : kp=( 377, 391) | good=151 | inliers=109 ( 72.2%) | grid_RMSE=0.192 px | corner_RMSE=0.351 px
+  U-SURF: kp=( 377, 391) | good=202 | inliers=178 ( 88.1%) | grid_RMSE=0.545 px | corner_RMSE=1.118 px
+  SIFT  : kp=(1014,1123) | good=509 | inliers=401 ( 78.8%) | grid_RMSE=0.119 px | corner_RMSE=0.157 px
+  ORB   : kp=(1000,1000) | good=353 | inliers=290 ( 82.2%) | grid_RMSE=0.149 px | corner_RMSE=0.265 px
+
+[Feature Matching — Pair B: scene_base -> scene_rotated (35 deg, 0.92x)]
+  SURF  : kp=( 377, 397) | good=114 | inliers= 49 ( 43.0%) | grid_RMSE=0.556 px | corner_RMSE=0.964 px
+  U-SURF: kp=( 377, 397) | good= 25 | inliers=  9 ( 36.0%) | grid_RMSE=274.313 px | corner_RMSE=457.852 px
+  SIFT  : kp=(1014,1204) | good=498 | inliers=395 ( 79.3%) | grid_RMSE=0.235 px | corner_RMSE=0.276 px
+  ORB   : kp=(1000,1000) | good=273 | inliers=219 ( 80.2%) | grid_RMSE=0.321 px | corner_RMSE=0.419 px
+
+[Latency Benchmark on scene_base.png (warmup + 7 runs)]
+  SURF  : mean=370.243 ms (med=359.880, std=41.49) | kps= 377 |  98.21 ms/100kpts [detect=306.5, ori=11.1, desc=51.3]
+  U-SURF: mean=292.516 ms (med=289.526, std=12.60) | kps= 377 |  77.59 ms/100kpts [detect=254.0, ori=0.0, desc=37.5]
+  SIFT  : mean= 38.872 ms (med= 38.230, std= 2.00) | kps=1014 |   3.83 ms/100kpts
+  ORB   : mean=  5.490 ms (med=  5.567, std= 0.47) | kps=1000 |   0.55 ms/100kpts
+  U-SURF vs SURF Speedup: total=1.266x (-21.0%), ori+desc stage=1.666x (-40.0%)
+
+Saved 7 raw PNGs and 6 figures (200 DPI) to: C:\Users\AronicMoe\Documents\Projects\CSST-106_Lab\lab04_surf_feature_detection\outputs
+Saved structured metrics JSON to: C:\Users\AronicMoe\Documents\Projects\CSST-106_Lab\lab04_surf_feature_detection\outputs\results.json

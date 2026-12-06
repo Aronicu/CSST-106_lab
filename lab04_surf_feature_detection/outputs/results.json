@@ -1,0 +1,512 @@
+{
+  "environment": {
+    "python": "3.14.10",
+    "opencv": "5.0.0",
+    "numpy": "2.5.4",
+    "matplotlib": "3.11.2"
+  },
+  "opencv_surf_probe": {
+    "opencv_version": "5.0.0",
+    "has_xfeatures2d": false,
+    "available": false,
+    "error": "AttributeError: module 'cv2' has no attribute 'xfeatures2d'",
+    "note": "OpenCV 5.0.0 standard wheel excludes the patented nonfree xfeatures2d SURF module (cv2.xfeatures2d.SURF_create unavailable). Falling back to vectorized Bay et al. (2006/2008) Fast-Hessian + Haar SURF."
+  },
+  "input_images": {
+    "scene_base": {
+      "path": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab04_surf_feature_detection\\assets\\scene_base.png",
+      "width": 800,
+      "height": 600
+    },
+    "scene_viewpoint": {
+      "path": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab04_surf_feature_detection\\assets\\scene_viewpoint.png",
+      "width": 800,
+      "height": 600
+    },
+    "scene_rotated": {
+      "path": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab04_surf_feature_detection\\assets\\scene_rotated.png",
+      "width": 800,
+      "height": 600
+    }
+  },
+  "surf_default_summary": {
+    "hessianThreshold": 400,
+    "nOctaves": 4,
+    "nOctaveLayers": 3,
+    "keypoints_count": 377,
+    "descriptor_shape": [
+      377,
+      64
+    ],
+    "descriptor_dtype": "float32",
+    "keypoint_size_min_px": 16.02,
+    "keypoint_size_median_px": 31.57,
+    "keypoint_size_max_px": 267.35,
+    "response_min": 407.35,
+    "response_median": 711.23,
+    "response_max": 3209.48
+  },
+  "hessian_threshold_sweep": {
+    "thresholds": [
+      100,
+      200,
+      400,
+      800,
+      1600
+    ],
+    "monotonic_surf": true,
+    "monotonic_usurf": true,
+    "rows": [
+      {
+        "hessianThreshold": 100,
+        "surf_keypoints": 1162,
+        "usurf_keypoints": 1162,
+        "surf_mean_response": 423.46,
+        "surf_time_ms": 593.29,
+        "usurf_time_ms": 475.89,
+        "surf_octave_counts": {
+          "0": 774,
+          "1": 247,
+          "2": 109,
+          "3": 32
+        }
+      },
+      {
+        "hessianThreshold": 200,
+        "surf_keypoints": 687,
+        "usurf_keypoints": 687,
+        "surf_mean_response": 611.57,
+        "surf_time_ms": 421.41,
+        "usurf_time_ms": 349.21,
+        "surf_octave_counts": {
+          "0": 389,
+          "1": 197,
+          "2": 78,
+          "3": 23
+        }
+      },
+      {
+        "hessianThreshold": 400,
+        "surf_keypoints": 377,
+        "usurf_keypoints": 377,
+        "surf_mean_response": 873.47,
+        "surf_time_ms": 326.28,
+        "usurf_time_ms": 305.08,
+        "surf_octave_counts": {
+          "0": 215,
+          "1": 114,
+          "2": 37,
+          "3": 11
+        }
+      },
+      {
+        "hessianThreshold": 800,
+        "surf_keypoints": 118,
+        "usurf_keypoints": 118,
+        "surf_mean_response": 1452.64,
+        "surf_time_ms": 284.43,
+        "usurf_time_ms": 259.53,
+        "surf_octave_counts": {
+          "0": 75,
+          "1": 30,
+          "2": 10,
+          "3": 3
+        }
+      },
+      {
+        "hessianThreshold": 1600,
+        "surf_keypoints": 32,
+        "usurf_keypoints": 32,
+        "surf_mean_response": 2395.89,
+        "surf_time_ms": 251.91,
+        "usurf_time_ms": 255.47,
+        "surf_octave_counts": {
+          "0": 29,
+          "1": 2,
+          "2": 1,
+          "3": 0
+        }
+      }
+    ]
+  },
+  "matching_config": {
+    "matcher": "cv2.BFMatcher",
+    "lowe_ratio": 0.75,
+    "ransac_reproj_thresh_px": 4.0
+  },
+  "matching_viewpoint_pair": {
+    "SURF": {
+      "detector": "SURF",
+      "descriptor_type": "64-D float32 Haar",
+      "kp1": 377,
+      "kp2": 391,
+      "raw_knn_matches": 377,
+      "good_matches": 151,
+      "ransac_inliers": 109,
+      "inlier_ratio_pct": 72.19,
+      "match_retention_pct": 40.05,
+      "homography_found": true,
+      "roi_corner_rmse_px": 0.351,
+      "grid_rmse_px": 0.192,
+      "mean_inlier_reproj_err_px": 0.855,
+      "H_estimated": [
+        [
+          0.8580424749733494,
+          -0.04130603242627491,
+          64.4027341621279
+        ],
+        [
+          -0.005451454699363051,
+          0.8112117275313098,
+          42.49702724025783
+        ],
+        [
+          -2.8873777281521044e-06,
+          -9.868976474195148e-05,
+          1.0
+        ]
+      ]
+    },
+    "U-SURF": {
+      "detector": "U-SURF",
+      "descriptor_type": "64-D float32 Haar (Upright)",
+      "kp1": 377,
+      "kp2": 391,
+      "raw_knn_matches": 377,
+      "good_matches": 202,
+      "ransac_inliers": 178,
+      "inlier_ratio_pct": 88.12,
+      "match_retention_pct": 53.58,
+      "homography_found": true,
+      "roi_corner_rmse_px": 1.118,
+      "grid_rmse_px": 0.545,
+      "mean_inlier_reproj_err_px": 1.098,
+      "H_estimated": [
+        [
+          0.8624439262899789,
+          -0.04493106019595239,
+          64.10166663597842
+        ],
+        [
+          -0.004244426051465066,
+          0.8104518005332377,
+          42.48870024435102
+        ],
+        [
+          4.875709552581315e-06,
+          -0.00010666623099192182,
+          1.0
+        ]
+      ]
+    },
+    "SIFT": {
+      "detector": "SIFT",
+      "descriptor_type": "128-D float32 DoG",
+      "kp1": 1014,
+      "kp2": 1123,
+      "raw_knn_matches": 1014,
+      "good_matches": 509,
+      "ransac_inliers": 401,
+      "inlier_ratio_pct": 78.78,
+      "match_retention_pct": 50.2,
+      "homography_found": true,
+      "roi_corner_rmse_px": 0.157,
+      "grid_rmse_px": 0.119,
+      "mean_inlier_reproj_err_px": 0.29,
+      "H_estimated": [
+        [
+          0.8606180487894856,
+          -0.041235313639720605,
+          64.23151963725556
+        ],
+        [
+          -0.00503530512599218,
+          0.8137919426771343,
+          42.16049587208932
+        ],
+        [
+          -4.634067658028234e-07,
+          -9.607832500809376e-05,
+          1.0
+        ]
+      ]
+    },
+    "ORB": {
+      "detector": "ORB",
+      "descriptor_type": "256-bit uint8 rBRIEF",
+      "kp1": 1000,
+      "kp2": 1000,
+      "raw_knn_matches": 1000,
+      "good_matches": 353,
+      "ransac_inliers": 290,
+      "inlier_ratio_pct": 82.15,
+      "match_retention_pct": 35.3,
+      "homography_found": true,
+      "roi_corner_rmse_px": 0.265,
+      "grid_rmse_px": 0.149,
+      "mean_inlier_reproj_err_px": 0.898,
+      "H_estimated": [
+        [
+          0.8591782407627269,
+          -0.04039330535337651,
+          64.15133492556306
+        ],
+        [
+          -0.005266986870926171,
+          0.8134328408675116,
+          42.16948371277778
+        ],
+        [
+          -2.7513930904997708e-06,
+          -9.546948915076958e-05,
+          1.0
+        ]
+      ]
+    }
+  },
+  "matching_rotated_pair": {
+    "SURF": {
+      "detector": "SURF",
+      "descriptor_type": "64-D float32 Haar",
+      "kp1": 377,
+      "kp2": 397,
+      "raw_knn_matches": 377,
+      "good_matches": 114,
+      "ransac_inliers": 49,
+      "inlier_ratio_pct": 42.98,
+      "match_retention_pct": 30.24,
+      "homography_found": true,
+      "roi_corner_rmse_px": 0.964,
+      "grid_rmse_px": 0.556,
+      "mean_inlier_reproj_err_px": 0.977,
+      "H_estimated": [
+        [
+          0.7558486644325887,
+          0.5246846894886974,
+          -45.73245522265004
+        ],
+        [
+          -0.5253255822115772,
+          0.7524441946564411,
+          290.5990839179169
+        ],
+        [
+          5.538456282620751e-06,
+          -5.493223921973436e-06,
+          1.0
+        ]
+      ]
+    },
+    "U-SURF": {
+      "detector": "U-SURF",
+      "descriptor_type": "64-D float32 Haar (Upright)",
+      "kp1": 377,
+      "kp2": 397,
+      "raw_knn_matches": 377,
+      "good_matches": 25,
+      "ransac_inliers": 9,
+      "inlier_ratio_pct": 36.0,
+      "match_retention_pct": 6.63,
+      "homography_found": true,
+      "roi_corner_rmse_px": 457.852,
+      "grid_rmse_px": 274.313,
+      "mean_inlier_reproj_err_px": 1.136,
+      "H_estimated": [
+        [
+          3.7884586408987024,
+          -0.24516880903499932,
+          -425.5037123173204
+        ],
+        [
+          1.4905307441439513,
+          2.487609950142806,
+          -805.3866595612241
+        ],
+        [
+          0.002837953745364128,
+          0.0007882102755867649,
+          0.9999999999999999
+        ]
+      ]
+    },
+    "SIFT": {
+      "detector": "SIFT",
+      "descriptor_type": "128-D float32 DoG",
+      "kp1": 1014,
+      "kp2": 1204,
+      "raw_knn_matches": 1014,
+      "good_matches": 498,
+      "ransac_inliers": 395,
+      "inlier_ratio_pct": 79.32,
+      "match_retention_pct": 49.11,
+      "homography_found": true,
+      "roi_corner_rmse_px": 0.276,
+      "grid_rmse_px": 0.235,
+      "mean_inlier_reproj_err_px": 0.254,
+      "H_estimated": [
+        [
+          0.7534160690125133,
+          0.527208962835387,
+          -45.677114810779834
+        ],
+        [
+          -0.5275098530343126,
+          0.7533025025644665,
+          291.15595779121674
+        ],
+        [
+          3.35673951643333e-07,
+          -9.500266120865349e-07,
+          1.0
+        ]
+      ]
+    },
+    "ORB": {
+      "detector": "ORB",
+      "descriptor_type": "256-bit uint8 rBRIEF",
+      "kp1": 1000,
+      "kp2": 1000,
+      "raw_knn_matches": 1000,
+      "good_matches": 273,
+      "ransac_inliers": 219,
+      "inlier_ratio_pct": 80.22,
+      "match_retention_pct": 27.3,
+      "homography_found": true,
+      "roi_corner_rmse_px": 0.419,
+      "grid_rmse_px": 0.321,
+      "mean_inlier_reproj_err_px": 1.105,
+      "H_estimated": [
+        [
+          0.7539146708443586,
+          0.5291287668565804,
+          -45.95368777343091
+        ],
+        [
+          -0.5284081071842136,
+          0.7541678060337269,
+          291.076779337152
+        ],
+        [
+          -8.136645382366857e-07,
+          2.16587983718387e-06,
+          1.0
+        ]
+      ]
+    }
+  },
+  "latency_benchmarks": {
+    "runs_after_warmup": 7,
+    "detectors": {
+      "SURF": {
+        "detector": "SURF",
+        "implementation": "Vectorized Python/NumPy + cv2.integral",
+        "descriptor_type": "64-D float32 Haar",
+        "keypoints": 377,
+        "descriptor_shape": [
+          377,
+          64
+        ],
+        "runs": 7,
+        "mean_ms": 370.243,
+        "median_ms": 359.88,
+        "std_ms": 41.49,
+        "min_ms": 321.759,
+        "max_ms": 433.464,
+        "ms_per_100_kpts": 98.208,
+        "stage_means_ms": {
+          "integral_ms": 0.635,
+          "hessian_detect_ms": 306.507,
+          "orientation_ms": 11.072,
+          "descriptor_ms": 51.309,
+          "orientation_plus_descriptor_ms": 62.381
+        }
+      },
+      "U-SURF": {
+        "detector": "U-SURF",
+        "implementation": "Vectorized Python/NumPy + cv2.integral",
+        "descriptor_type": "64-D float32 Haar (Upright)",
+        "keypoints": 377,
+        "descriptor_shape": [
+          377,
+          64
+        ],
+        "runs": 7,
+        "mean_ms": 292.516,
+        "median_ms": 289.526,
+        "std_ms": 12.603,
+        "min_ms": 279.484,
+        "max_ms": 314.099,
+        "ms_per_100_kpts": 77.59,
+        "stage_means_ms": {
+          "integral_ms": 0.489,
+          "hessian_detect_ms": 254.002,
+          "orientation_ms": 0.003,
+          "descriptor_ms": 37.45,
+          "orientation_plus_descriptor_ms": 37.453
+        }
+      },
+      "SIFT": {
+        "detector": "SIFT",
+        "implementation": "OpenCV 5.0.0 C++",
+        "descriptor_type": "128-D float32 DoG",
+        "keypoints": 1014,
+        "descriptor_shape": [
+          1014,
+          128
+        ],
+        "runs": 7,
+        "mean_ms": 38.872,
+        "median_ms": 38.23,
+        "std_ms": 1.995,
+        "min_ms": 37.148,
+        "max_ms": 43.238,
+        "ms_per_100_kpts": 3.833
+      },
+      "ORB": {
+        "detector": "ORB",
+        "implementation": "OpenCV 5.0.0 C++",
+        "descriptor_type": "256-bit uint8 rBRIEF",
+        "keypoints": 1000,
+        "descriptor_shape": [
+          1000,
+          32
+        ],
+        "runs": 7,
+        "mean_ms": 5.49,
+        "median_ms": 5.567,
+        "std_ms": 0.468,
+        "min_ms": 4.898,
+        "max_ms": 6.427,
+        "ms_per_100_kpts": 0.549
+      }
+    },
+    "usurf_vs_surf_speedup": {
+      "usurf_vs_surf_total_speedup": 1.266,
+      "usurf_vs_surf_total_reduction_pct": 20.99,
+      "usurf_vs_surf_ori_desc_speedup": 1.666,
+      "usurf_vs_surf_ori_desc_reduction_pct": 39.96
+    },
+    "benchmark_note": "SIFT and ORB run in OpenCV 5.0.0 compiled C++ (SIMD), whereas BaySURF runs vectorized Python/NumPy integral-image operations (~15-30x constant factor). The U-SURF vs SURF comparison isolates the true algorithmic orientation-assignment savings."
+  },
+  "outputs": {
+    "raw_images": [
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab04_surf_feature_detection\\outputs\\01_surf_keypoints_rich.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab04_surf_feature_detection\\outputs\\02_usurf_keypoints_rich.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab04_surf_feature_detection\\outputs\\03_sift_keypoints_rich.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab04_surf_feature_detection\\outputs\\04_orb_keypoints_rich.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab04_surf_feature_detection\\outputs\\05_surf_matches_viewpoint.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab04_surf_feature_detection\\outputs\\06_surf_matches_rotated.png",
+      "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab04_surf_feature_detection\\outputs\\07_usurf_matches_rotated.png"
+    ],
+    "figures": {
+      "fig1": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab04_surf_feature_detection\\outputs\\fig1_surf_keypoints_rich.png",
+      "fig2": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab04_surf_feature_detection\\outputs\\fig2_hessian_threshold_sweep.png",
+      "fig3": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab04_surf_feature_detection\\outputs\\fig3_surf_feature_matching.png",
+      "fig4": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab04_surf_feature_detection\\outputs\\fig4_detector_comparison_keypoints.png",
+      "fig5": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab04_surf_feature_detection\\outputs\\fig5_detector_matching_benchmark.png",
+      "fig6": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab04_surf_feature_detection\\outputs\\fig6_surf_vs_usurf_rotation.png"
+    },
+    "results_json": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab04_surf_feature_detection\\outputs\\results.json",
+    "console_output_txt": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab04_surf_feature_detection\\outputs\\console_output.txt"
+  }
+}
