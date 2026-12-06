@@ -1,0 +1,925 @@
+{
+  "environment": {
+    "python": "3.14.10",
+    "numpy": "2.5.4",
+    "scikit_learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  },
+  "dataset": {
+    "name": "Labeled Faces in the Wild (LFW)",
+    "min_faces_per_person": 70,
+    "resize": 0.4,
+    "load_time_s": 0.0524,
+    "n_samples": 1288,
+    "image_height": 50,
+    "image_width": 37,
+    "n_features": 1850,
+    "n_classes": 7,
+    "target_names": [
+      "Ariel Sharon",
+      "Colin Powell",
+      "Donald Rumsfeld",
+      "George W Bush",
+      "Gerhard Schroeder",
+      "Hugo Chavez",
+      "Tony Blair"
+    ],
+    "dtype": "float32",
+    "pixel_min": 0.0,
+    "pixel_max": 1.0,
+    "split": {
+      "test_size": 0.2,
+      "random_state": 42,
+      "n_train": 1030,
+      "n_test": 258
+    },
+    "class_distribution": [
+      {
+        "class_id": 0,
+        "name": "Ariel Sharon",
+        "total": 77,
+        "train": 66,
+        "test": 11
+      },
+      {
+        "class_id": 1,
+        "name": "Colin Powell",
+        "total": 236,
+        "train": 189,
+        "test": 47
+      },
+      {
+        "class_id": 2,
+        "name": "Donald Rumsfeld",
+        "total": 121,
+        "train": 99,
+        "test": 22
+      },
+      {
+        "class_id": 3,
+        "name": "George W Bush",
+        "total": 530,
+        "train": 411,
+        "test": 119
+      },
+      {
+        "class_id": 4,
+        "name": "Gerhard Schroeder",
+        "total": 109,
+        "train": 90,
+        "test": 19
+      },
+      {
+        "class_id": 5,
+        "name": "Hugo Chavez",
+        "total": 71,
+        "train": 58,
+        "test": 13
+      },
+      {
+        "class_id": 6,
+        "name": "Tony Blair",
+        "total": 144,
+        "train": 117,
+        "test": 27
+      }
+    ]
+  },
+  "pca": {
+    "n_components": 150,
+    "svd_solver": "randomized",
+    "whiten": true,
+    "random_state": 42,
+    "fit_time_s": 0.092196,
+    "transform_time_s": 0.005551,
+    "X_train_pca_shape": [
+      1030,
+      150
+    ],
+    "X_test_pca_shape": [
+      258,
+      150
+    ],
+    "top12_explained_variance_ratio": [
+      0.207375,
+      0.141111,
+      0.066698,
+      0.056785,
+      0.048963,
+      0.027887,
+      0.023936,
+      0.020852,
+      0.018906,
+      0.018206,
+      0.01555,
+      0.015028
+    ],
+    "first3_explained_variance_ratio": [
+      0.207375,
+      0.141111,
+      0.066698
+    ],
+    "last3_explained_variance_ratio": [
+      0.000442,
+      0.000434,
+      0.000432
+    ],
+    "cumulative_variance_at_150_randomized": 0.945614,
+    "full_spectrum_pca": {
+      "n_components": 1030,
+      "svd_solver": "full",
+      "fit_time_s": 0.33124,
+      "thresholds": {
+        "k_80": 34,
+        "k_90": 85,
+        "k_95": 160,
+        "k_99": 386
+      },
+      "exact_cumulative_variance_at_thresholds": {
+        "k_80": 0.803126,
+        "k_90": 0.900017,
+        "k_95": 0.950366,
+        "k_99": 0.990029
+      },
+      "cumulative_variance_at_150_full": 0.946031,
+      "compression_ratio_at_150": 12.3333,
+      "compression_ratio_at_k90": 21.7647
+    }
+  },
+  "svm_primary": {
+    "model": "SVC(kernel='rbf', class_weight='balanced', random_state=42)",
+    "metrics": {
+      "label": "PCA(150, whiten=True) + RBF SVM",
+      "n_features": 150,
+      "svm_fit_time_s": 0.095295,
+      "svm_predict_time_s": 0.021901,
+      "accuracy": 0.848837,
+      "macro_f1": 0.799575,
+      "weighted_f1": 0.849235
+    },
+    "classification_report": {
+      "Ariel Sharon": {
+        "precision": 1.0,
+        "recall": 0.6363636363636364,
+        "f1-score": 0.7777777777777778,
+        "support": 11.0
+      },
+      "Colin Powell": {
+        "precision": 0.6338028169014085,
+        "recall": 0.9574468085106383,
+        "f1-score": 0.7627118644067796,
+        "support": 47.0
+      },
+      "Donald Rumsfeld": {
+        "precision": 0.8333333333333334,
+        "recall": 0.6818181818181818,
+        "f1-score": 0.75,
+        "support": 22.0
+      },
+      "George W Bush": {
+        "precision": 0.9391304347826087,
+        "recall": 0.907563025210084,
+        "f1-score": 0.9230769230769231,
+        "support": 119.0
+      },
+      "Gerhard Schroeder": {
+        "precision": 0.8947368421052632,
+        "recall": 0.8947368421052632,
+        "f1-score": 0.8947368421052632,
+        "support": 19.0
+      },
+      "Hugo Chavez": {
+        "precision": 1.0,
+        "recall": 0.46153846153846156,
+        "f1-score": 0.631578947368421,
+        "support": 13.0
+      },
+      "Tony Blair": {
+        "precision": 0.9545454545454546,
+        "recall": 0.7777777777777778,
+        "f1-score": 0.8571428571428571,
+        "support": 27.0
+      },
+      "accuracy": 0.8488372093023255,
+      "macro avg": {
+        "precision": 0.8936498402382954,
+        "recall": 0.7596063904748632,
+        "f1-score": 0.7995750302682888,
+        "support": 258.0
+      },
+      "weighted avg": {
+        "precision": 0.87849346798278,
+        "recall": 0.8488372093023255,
+        "f1-score": 0.8492346918119174,
+        "support": 258.0
+      }
+    },
+    "classification_report_text": "                   precision    recall  f1-score   support\n\n     Ariel Sharon       1.00      0.64      0.78        11\n     Colin Powell       0.63      0.96      0.76        47\n  Donald Rumsfeld       0.83      0.68      0.75        22\n    George W Bush       0.94      0.91      0.92       119\nGerhard Schroeder       0.89      0.89      0.89        19\n      Hugo Chavez       1.00      0.46      0.63        13\n       Tony Blair       0.95      0.78      0.86        27\n\n         accuracy                           0.85       258\n        macro avg       0.89      0.76      0.80       258\n     weighted avg       0.88      0.85      0.85       258\n",
+    "confusion_matrix": [
+      [
+        7,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        45,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        15,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        10,
+        0,
+        108,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        17,
+        0,
+        0
+      ],
+      [
+        0,
+        6,
+        0,
+        0,
+        1,
+        6,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        3,
+        1,
+        0,
+        21
+      ]
+    ]
+  },
+  "whitening_ablation": [
+    {
+      "label": "PCA(150, whiten=True) + RBF SVM",
+      "n_features": 150,
+      "svm_fit_time_s": 0.095295,
+      "svm_predict_time_s": 0.021901,
+      "accuracy": 0.848837,
+      "macro_f1": 0.799575,
+      "weighted_f1": 0.849235,
+      "pca_fit_time_s": 0.092196
+    },
+    {
+      "label": "PCA(150, whiten=False) + RBF SVM",
+      "n_features": 150,
+      "svm_fit_time_s": 0.078896,
+      "svm_predict_time_s": 0.021372,
+      "accuracy": 0.794574,
+      "macro_f1": 0.738368,
+      "weighted_f1": 0.794416,
+      "pca_fit_time_s": 0.116639
+    },
+    {
+      "label": "Raw Pixels (1850 features) + RBF SVM",
+      "n_features": 1850,
+      "svm_fit_time_s": 0.426853,
+      "svm_predict_time_s": 0.230444,
+      "accuracy": 0.79845,
+      "macro_f1": 0.742507,
+      "weighted_f1": 0.798425,
+      "pca_fit_time_s": 0.0
+    }
+  ],
+  "failure_analysis": {
+    "n_test": 258,
+    "n_misclassified": 39,
+    "error_rate": 0.151163,
+    "plotted_test_indices": [
+      209,
+      208,
+      26,
+      205,
+      179,
+      165,
+      249,
+      95,
+      256,
+      23,
+      145,
+      70
+    ],
+    "failures": [
+      {
+        "test_index": 13,
+        "true_label_id": 6,
+        "true_name": "Tony Blair",
+        "pred_label_id": 3,
+        "pred_name": "George W Bush",
+        "top1_score": 5.2489,
+        "top2_name": "Gerhard Schroeder",
+        "top2_score": 5.2199,
+        "top2_margin": 0.0289,
+        "true_class_score": 5.2162,
+        "score_gap_pred_minus_true": 0.0326
+      },
+      {
+        "test_index": 17,
+        "true_label_id": 3,
+        "true_name": "George W Bush",
+        "pred_label_id": 1,
+        "pred_name": "Colin Powell",
+        "top1_score": 6.2654,
+        "top2_name": "George W Bush",
+        "top2_score": 5.2654,
+        "top2_margin": 0.9999,
+        "true_class_score": 5.2654,
+        "score_gap_pred_minus_true": 0.9999
+      },
+      {
+        "test_index": 21,
+        "true_label_id": 2,
+        "true_name": "Donald Rumsfeld",
+        "pred_label_id": 3,
+        "pred_name": "George W Bush",
+        "top1_score": 6.2171,
+        "top2_name": "Colin Powell",
+        "top2_score": 5.1855,
+        "top2_margin": 1.0316,
+        "true_class_score": 4.1163,
+        "score_gap_pred_minus_true": 2.1008
+      },
+      {
+        "test_index": 23,
+        "true_label_id": 2,
+        "true_name": "Donald Rumsfeld",
+        "pred_label_id": 3,
+        "pred_name": "George W Bush",
+        "top1_score": 6.2229,
+        "top2_name": "Colin Powell",
+        "top2_score": 5.1737,
+        "top2_margin": 1.0492,
+        "true_class_score": 1.8631,
+        "score_gap_pred_minus_true": 4.3599
+      },
+      {
+        "test_index": 26,
+        "true_label_id": 2,
+        "true_name": "Donald Rumsfeld",
+        "pred_label_id": 1,
+        "pred_name": "Colin Powell",
+        "top1_score": 6.2512,
+        "top2_name": "George W Bush",
+        "top2_score": 5.1918,
+        "top2_margin": 1.0594,
+        "true_class_score": -0.2269,
+        "score_gap_pred_minus_true": 6.4782
+      },
+      {
+        "test_index": 31,
+        "true_label_id": 3,
+        "true_name": "George W Bush",
+        "pred_label_id": 1,
+        "pred_name": "Colin Powell",
+        "top1_score": 6.2337,
+        "top2_name": "George W Bush",
+        "top2_score": 5.2208,
+        "top2_margin": 1.0128,
+        "true_class_score": 5.2208,
+        "score_gap_pred_minus_true": 1.0128
+      },
+      {
+        "test_index": 37,
+        "true_label_id": 3,
+        "true_name": "George W Bush",
+        "pred_label_id": 1,
+        "pred_name": "Colin Powell",
+        "top1_score": 6.2653,
+        "top2_name": "George W Bush",
+        "top2_score": 5.223,
+        "top2_margin": 1.0423,
+        "true_class_score": 5.223,
+        "score_gap_pred_minus_true": 1.0423
+      },
+      {
+        "test_index": 48,
+        "true_label_id": 2,
+        "true_name": "Donald Rumsfeld",
+        "pred_label_id": 1,
+        "pred_name": "Colin Powell",
+        "top1_score": 6.1833,
+        "top2_name": "George W Bush",
+        "top2_score": 5.2164,
+        "top2_margin": 0.9669,
+        "true_class_score": 2.9625,
+        "score_gap_pred_minus_true": 3.2208
+      },
+      {
+        "test_index": 64,
+        "true_label_id": 3,
+        "true_name": "George W Bush",
+        "pred_label_id": 1,
+        "pred_name": "Colin Powell",
+        "top1_score": 6.2184,
+        "top2_name": "George W Bush",
+        "top2_score": 5.1941,
+        "top2_margin": 1.0243,
+        "true_class_score": 5.1941,
+        "score_gap_pred_minus_true": 1.0243
+      },
+      {
+        "test_index": 65,
+        "true_label_id": 5,
+        "true_name": "Hugo Chavez",
+        "pred_label_id": 1,
+        "pred_name": "Colin Powell",
+        "top1_score": 5.2478,
+        "top2_name": "Colin Powell",
+        "top2_score": 5.2277,
+        "top2_margin": 0.0201,
+        "true_class_score": 5.1534,
+        "score_gap_pred_minus_true": 0.0742
+      },
+      {
+        "test_index": 69,
+        "true_label_id": 3,
+        "true_name": "George W Bush",
+        "pred_label_id": 1,
+        "pred_name": "Colin Powell",
+        "top1_score": 6.2312,
+        "top2_name": "George W Bush",
+        "top2_score": 5.2488,
+        "top2_margin": 0.9824,
+        "true_class_score": 5.2488,
+        "score_gap_pred_minus_true": 0.9824
+      },
+      {
+        "test_index": 70,
+        "true_label_id": 5,
+        "true_name": "Hugo Chavez",
+        "pred_label_id": 1,
+        "pred_name": "Colin Powell",
+        "top1_score": 6.2055,
+        "top2_name": "Tony Blair",
+        "top2_score": 5.1736,
+        "top2_margin": 1.0319,
+        "true_class_score": 1.9397,
+        "score_gap_pred_minus_true": 4.2658
+      },
+      {
+        "test_index": 89,
+        "true_label_id": 3,
+        "true_name": "George W Bush",
+        "pred_label_id": 1,
+        "pred_name": "Colin Powell",
+        "top1_score": 6.237,
+        "top2_name": "George W Bush",
+        "top2_score": 5.2094,
+        "top2_margin": 1.0276,
+        "true_class_score": 5.2094,
+        "score_gap_pred_minus_true": 1.0276
+      },
+      {
+        "test_index": 93,
+        "true_label_id": 4,
+        "true_name": "Gerhard Schroeder",
+        "pred_label_id": 1,
+        "pred_name": "Colin Powell",
+        "top1_score": 6.202,
+        "top2_name": "Gerhard Schroeder",
+        "top2_score": 5.1945,
+        "top2_margin": 1.0075,
+        "true_class_score": 5.1945,
+        "score_gap_pred_minus_true": 1.0075
+      },
+      {
+        "test_index": 95,
+        "true_label_id": 5,
+        "true_name": "Hugo Chavez",
+        "pred_label_id": 1,
+        "pred_name": "Colin Powell",
+        "top1_score": 6.2317,
+        "top2_name": "George W Bush",
+        "top2_score": 5.1964,
+        "top2_margin": 1.0353,
+        "true_class_score": 0.8255,
+        "score_gap_pred_minus_true": 5.4062
+      },
+      {
+        "test_index": 105,
+        "true_label_id": 3,
+        "true_name": "George W Bush",
+        "pred_label_id": 1,
+        "pred_name": "Colin Powell",
+        "top1_score": 6.2485,
+        "top2_name": "George W Bush",
+        "top2_score": 5.2313,
+        "top2_margin": 1.0171,
+        "true_class_score": 5.2313,
+        "score_gap_pred_minus_true": 1.0171
+      },
+      {
+        "test_index": 129,
+        "true_label_id": 1,
+        "true_name": "Colin Powell",
+        "pred_label_id": 2,
+        "pred_name": "Donald Rumsfeld",
+        "top1_score": 6.2306,
+        "top2_name": "George W Bush",
+        "top2_score": 5.2552,
+        "top2_margin": 0.9754,
+        "true_class_score": 4.1255,
+        "score_gap_pred_minus_true": 2.1051
+      },
+      {
+        "test_index": 133,
+        "true_label_id": 6,
+        "true_name": "Tony Blair",
+        "pred_label_id": 3,
+        "pred_name": "George W Bush",
+        "top1_score": 6.2712,
+        "top2_name": "Tony Blair",
+        "top2_score": 5.2045,
+        "top2_margin": 1.0667,
+        "true_class_score": 5.2045,
+        "score_gap_pred_minus_true": 1.0667
+      },
+      {
+        "test_index": 145,
+        "true_label_id": 5,
+        "true_name": "Hugo Chavez",
+        "pred_label_id": 1,
+        "pred_name": "Colin Powell",
+        "top1_score": 5.1822,
+        "top2_name": "George W Bush",
+        "top2_score": 5.1728,
+        "top2_margin": 0.0093,
+        "true_class_score": 5.1647,
+        "score_gap_pred_minus_true": 0.0175
+      },
+      {
+        "test_index": 148,
+        "true_label_id": 6,
+        "true_name": "Tony Blair",
+        "pred_label_id": 1,
+        "pred_name": "Colin Powell",
+        "top1_score": 6.2176,
+        "top2_name": "George W Bush",
+        "top2_score": 5.2348,
+        "top2_margin": 0.9828,
+        "true_class_score": 4.1429,
+        "score_gap_pred_minus_true": 2.0747
+      },
+      {
+        "test_index": 150,
+        "true_label_id": 5,
+        "true_name": "Hugo Chavez",
+        "pred_label_id": 1,
+        "pred_name": "Colin Powell",
+        "top1_score": 6.2447,
+        "top2_name": "Hugo Chavez",
+        "top2_score": 5.1789,
+        "top2_margin": 1.0658,
+        "true_class_score": 5.1789,
+        "score_gap_pred_minus_true": 1.0658
+      },
+      {
+        "test_index": 157,
+        "true_label_id": 0,
+        "true_name": "Ariel Sharon",
+        "pred_label_id": 3,
+        "pred_name": "George W Bush",
+        "top1_score": 6.2017,
+        "top2_name": "Colin Powell",
+        "top2_score": 5.1897,
+        "top2_margin": 1.012,
+        "true_class_score": 4.1501,
+        "score_gap_pred_minus_true": 2.0516
+      },
+      {
+        "test_index": 159,
+        "true_label_id": 3,
+        "true_name": "George W Bush",
+        "pred_label_id": 1,
+        "pred_name": "Colin Powell",
+        "top1_score": 6.244,
+        "top2_name": "George W Bush",
+        "top2_score": 5.2122,
+        "top2_margin": 1.0319,
+        "true_class_score": 5.2122,
+        "score_gap_pred_minus_true": 1.0319
+      },
+      {
+        "test_index": 165,
+        "true_label_id": 5,
+        "true_name": "Hugo Chavez",
+        "pred_label_id": 1,
+        "pred_name": "Colin Powell",
+        "top1_score": 6.2492,
+        "top2_name": "George W Bush",
+        "top2_score": 5.2287,
+        "top2_margin": 1.0205,
+        "true_class_score": -0.2198,
+        "score_gap_pred_minus_true": 6.4691
+      },
+      {
+        "test_index": 168,
+        "true_label_id": 0,
+        "true_name": "Ariel Sharon",
+        "pred_label_id": 2,
+        "pred_name": "Donald Rumsfeld",
+        "top1_score": 6.1938,
+        "top2_name": "Colin Powell",
+        "top2_score": 5.1508,
+        "top2_margin": 1.043,
+        "true_class_score": 3.1108,
+        "score_gap_pred_minus_true": 3.0831
+      },
+      {
+        "test_index": 172,
+        "true_label_id": 6,
+        "true_name": "Tony Blair",
+        "pred_label_id": 4,
+        "pred_name": "Gerhard Schroeder",
+        "top1_score": 6.2229,
+        "top2_name": "George W Bush",
+        "top2_score": 5.2391,
+        "top2_margin": 0.9839,
+        "true_class_score": 4.2083,
+        "score_gap_pred_minus_true": 2.0147
+      },
+      {
+        "test_index": 179,
+        "true_label_id": 4,
+        "true_name": "Gerhard Schroeder",
+        "pred_label_id": 1,
+        "pred_name": "Colin Powell",
+        "top1_score": 6.2275,
+        "top2_name": "George W Bush",
+        "top2_score": 5.2282,
+        "top2_margin": 0.9993,
+        "true_class_score": 4.1952,
+        "score_gap_pred_minus_true": 2.0323
+      },
+      {
+        "test_index": 182,
+        "true_label_id": 3,
+        "true_name": "George W Bush",
+        "pred_label_id": 6,
+        "pred_name": "Tony Blair",
+        "top1_score": 6.2384,
+        "top2_name": "George W Bush",
+        "top2_score": 5.255,
+        "top2_margin": 0.9833,
+        "true_class_score": 5.255,
+        "score_gap_pred_minus_true": 0.9833
+      },
+      {
+        "test_index": 183,
+        "true_label_id": 2,
+        "true_name": "Donald Rumsfeld",
+        "pred_label_id": 1,
+        "pred_name": "Colin Powell",
+        "top1_score": 6.2218,
+        "top2_name": "George W Bush",
+        "top2_score": 4.1874,
+        "top2_margin": 2.0344,
+        "true_class_score": 4.1469,
+        "score_gap_pred_minus_true": 2.0749
+      },
+      {
+        "test_index": 205,
+        "true_label_id": 3,
+        "true_name": "George W Bush",
+        "pred_label_id": 1,
+        "pred_name": "Colin Powell",
+        "top1_score": 6.2538,
+        "top2_name": "George W Bush",
+        "top2_score": 5.1676,
+        "top2_margin": 1.0863,
+        "true_class_score": 5.1676,
+        "score_gap_pred_minus_true": 1.0863
+      },
+      {
+        "test_index": 208,
+        "true_label_id": 1,
+        "true_name": "Colin Powell",
+        "pred_label_id": 2,
+        "pred_name": "Donald Rumsfeld",
+        "top1_score": 6.1768,
+        "top2_name": "Tony Blair",
+        "top2_score": 5.1706,
+        "top2_margin": 1.0062,
+        "true_class_score": 3.1075,
+        "score_gap_pred_minus_true": 3.0693
+      },
+      {
+        "test_index": 209,
+        "true_label_id": 0,
+        "true_name": "Ariel Sharon",
+        "pred_label_id": 1,
+        "pred_name": "Colin Powell",
+        "top1_score": 6.2344,
+        "top2_name": "Tony Blair",
+        "top2_score": 5.1156,
+        "top2_margin": 1.1188,
+        "true_class_score": 0.8619,
+        "score_gap_pred_minus_true": 5.3725
+      },
+      {
+        "test_index": 211,
+        "true_label_id": 5,
+        "true_name": "Hugo Chavez",
+        "pred_label_id": 4,
+        "pred_name": "Gerhard Schroeder",
+        "top1_score": 6.2495,
+        "top2_name": "Hugo Chavez",
+        "top2_score": 5.2006,
+        "top2_margin": 1.049,
+        "true_class_score": 5.2006,
+        "score_gap_pred_minus_true": 1.049
+      },
+      {
+        "test_index": 217,
+        "true_label_id": 0,
+        "true_name": "Ariel Sharon",
+        "pred_label_id": 1,
+        "pred_name": "Colin Powell",
+        "top1_score": 6.2186,
+        "top2_name": "George W Bush",
+        "top2_score": 5.2083,
+        "top2_margin": 1.0103,
+        "true_class_score": 2.9114,
+        "score_gap_pred_minus_true": 3.3072
+      },
+      {
+        "test_index": 220,
+        "true_label_id": 3,
+        "true_name": "George W Bush",
+        "pred_label_id": 1,
+        "pred_name": "Colin Powell",
+        "top1_score": 6.1813,
+        "top2_name": "George W Bush",
+        "top2_score": 5.1652,
+        "top2_margin": 1.0162,
+        "true_class_score": 5.1652,
+        "score_gap_pred_minus_true": 1.0162
+      },
+      {
+        "test_index": 249,
+        "true_label_id": 6,
+        "true_name": "Tony Blair",
+        "pred_label_id": 3,
+        "pred_name": "George W Bush",
+        "top1_score": 6.2479,
+        "top2_name": "Gerhard Schroeder",
+        "top2_score": 5.2175,
+        "top2_margin": 1.0304,
+        "true_class_score": 1.8975,
+        "score_gap_pred_minus_true": 4.3504
+      },
+      {
+        "test_index": 252,
+        "true_label_id": 2,
+        "true_name": "Donald Rumsfeld",
+        "pred_label_id": 3,
+        "pred_name": "George W Bush",
+        "top1_score": 6.2305,
+        "top2_name": "Gerhard Schroeder",
+        "top2_score": 5.1553,
+        "top2_margin": 1.0752,
+        "true_class_score": 4.1404,
+        "score_gap_pred_minus_true": 2.0902
+      },
+      {
+        "test_index": 253,
+        "true_label_id": 6,
+        "true_name": "Tony Blair",
+        "pred_label_id": 1,
+        "pred_name": "Colin Powell",
+        "top1_score": 6.2355,
+        "top2_name": "George W Bush",
+        "top2_score": 5.2194,
+        "top2_margin": 1.0161,
+        "true_class_score": 2.9063,
+        "score_gap_pred_minus_true": 3.3292
+      },
+      {
+        "test_index": 256,
+        "true_label_id": 2,
+        "true_name": "Donald Rumsfeld",
+        "pred_label_id": 1,
+        "pred_name": "Colin Powell",
+        "top1_score": 5.2424,
+        "top2_name": "George W Bush",
+        "top2_score": 5.2407,
+        "top2_margin": 0.0017,
+        "true_class_score": 5.2285,
+        "score_gap_pred_minus_true": 0.0139
+      }
+    ]
+  },
+  "reconstruction_progression": {
+    "samples": [
+      {
+        "test_index": 0,
+        "true_name": "George W Bush",
+        "pred_name": "George W Bush",
+        "correct": true,
+        "metrics_by_k": {
+          "10": {
+            "variance_retained_pct": 63.0719,
+            "mse": 0.008261,
+            "rmse": 0.090888,
+            "psnr_db": 20.8299
+          },
+          "30": {
+            "variance_retained_pct": 78.8484,
+            "mse": 0.004455,
+            "rmse": 0.066748,
+            "psnr_db": 23.5113
+          },
+          "70": {
+            "variance_retained_pct": 88.1101,
+            "mse": 0.003199,
+            "rmse": 0.056563,
+            "psnr_db": 24.9493
+          },
+          "150": {
+            "variance_retained_pct": 94.6031,
+            "mse": 0.00168,
+            "rmse": 0.040992,
+            "psnr_db": 27.746
+          }
+        }
+      },
+      {
+        "test_index": 13,
+        "true_name": "Tony Blair",
+        "pred_name": "George W Bush",
+        "correct": false,
+        "metrics_by_k": {
+          "10": {
+            "variance_retained_pct": 63.0719,
+            "mse": 0.006605,
+            "rmse": 0.081272,
+            "psnr_db": 21.8012
+          },
+          "30": {
+            "variance_retained_pct": 78.8484,
+            "mse": 0.004682,
+            "rmse": 0.068429,
+            "psnr_db": 23.2953
+          },
+          "70": {
+            "variance_retained_pct": 88.1101,
+            "mse": 0.003331,
+            "rmse": 0.057716,
+            "psnr_db": 24.7741
+          },
+          "150": {
+            "variance_retained_pct": 94.6031,
+            "mse": 0.00212,
+            "rmse": 0.046048,
+            "psnr_db": 26.7358
+          }
+        }
+      }
+    ],
+    "data_range": 1.0
+  },
+  "outputs": {
+    "figures": {
+      "fig1_eigenfaces_top12": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab05_pca_eigenfaces\\outputs\\fig1_eigenfaces_top12.png",
+      "fig2_eigenfaces_first3_vs_last3": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab05_pca_eigenfaces\\outputs\\fig2_eigenfaces_first3_vs_last3.png",
+      "fig3_cumulative_variance": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab05_pca_eigenfaces\\outputs\\fig3_cumulative_variance.png",
+      "fig4_confusion_and_whitening": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab05_pca_eigenfaces\\outputs\\fig4_confusion_and_whitening.png",
+      "fig5_failure_analysis": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab05_pca_eigenfaces\\outputs\\fig5_failure_analysis.png",
+      "fig6_reconstruction_progression": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab05_pca_eigenfaces\\outputs\\fig6_reconstruction_progression.png"
+    },
+    "results_json": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab05_pca_eigenfaces\\outputs\\results.json",
+    "console_output_txt": "C:\\Users\\AronicMoe\\Documents\\Projects\\CSST-106_Lab\\lab05_pca_eigenfaces\\outputs\\console_output.txt"
+  }
+}

@@ -1,0 +1,118 @@
+==============================================================================
+CSST106 Lab Exercise 5: Facial Recognition using PCA (Eigenfaces)
+==============================================================================
+Environment: Python 3.14.10 | NumPy 2.5.4 | scikit-learn 1.9.1 | Matplotlib 3.11.2
+
+[Task 1] Fetching LFW dataset (min_faces_per_person=70, resize=0.4)...
+LFW loaded in 0.052s
+Total dataset size:
+  n_samples:  1288
+  n_features: 1850 (50x37 pixels)
+  n_classes:  7
+  dtype / range: float32 in [0.0000, 1.0000]
+Train/Test split (80/20, random_state=42): X_train=(1030, 1850), X_test=(258, 1850)
+
+Per-class sample counts (Total / Train / Test):
+  [0] Ariel Sharon          : total= 77 | train= 66 | test= 11
+  [1] Colin Powell          : total=236 | train=189 | test= 47
+  [2] Donald Rumsfeld       : total=121 | train= 99 | test= 22
+  [3] George W Bush         : total=530 | train=411 | test=119
+  [4] Gerhard Schroeder     : total=109 | train= 90 | test= 19
+  [5] Hugo Chavez           : total= 71 | train= 58 | test= 13
+  [6] Tony Blair            : total=144 | train=117 | test= 27
+
+[Task 2] Extracting top 150 eigenfaces from 1030 training faces...
+Randomized PCA(n_components=150, whiten=True) fit in 0.0922s
+Transformed shapes: X_train_pca=(1030, 150), X_test_pca=(258, 150) (transform=0.0056s)
+Cumulative explained variance at k=150 (randomized PCA): 0.945614 (94.56%)
+
+Fitting auxiliary full-spectrum PCA (n_components=1030, svd_solver='full') on X_train...
+Full-spectrum PCA fit in 0.3312s
+  k_80 (80% variance): 34 components (80.31%)
+  k_90 (90% variance): 85 components (90.00%)
+  k_95 (95% variance): 160 components (95.04%)
+  k_99 (99% variance): 386 components (99.00%)
+  k=150 (full-spectrum exact): 0.946031 (94.60%)
+  Compression ratio at k=150: 12.33x (1850 -> 150)
+
+[Task 3] Reshaping eigenfaces and mean face...
+  eigenfaces shape: (150, 50, 37), mean_face shape: (50, 37)
+
+[Task 4] Fitting RBF SVM on PCA(150, whiten=True) projections & running ablation...
+  [PCA(150, whiten=True) + RBF SVM] fit=0.0953s | predict=0.0219s | accuracy=0.8488 (84.88%) | macro_F1=0.7996 | weighted_F1=0.8492
+
+Classification Report (PCA 150, whiten=True + RBF SVM):
+                   precision    recall  f1-score   support
+
+     Ariel Sharon       1.00      0.64      0.78        11
+     Colin Powell       0.63      0.96      0.76        47
+  Donald Rumsfeld       0.83      0.68      0.75        22
+    George W Bush       0.94      0.91      0.92       119
+Gerhard Schroeder       0.89      0.89      0.89        19
+      Hugo Chavez       1.00      0.46      0.63        13
+       Tony Blair       0.95      0.78      0.86        27
+
+         accuracy                           0.85       258
+        macro avg       0.89      0.76      0.80       258
+     weighted avg       0.88      0.85      0.85       258
+
+Confusion Matrix (rows=True, cols=Predicted):
+[[  7   2   1   1   0   0   0]
+ [  0  45   2   0   0   0   0]
+ [  0   4  15   3   0   0   0]
+ [  0  10   0 108   0   0   1]
+ [  0   2   0   0  17   0   0]
+ [  0   6   0   0   1   6   0]
+ [  0   2   0   3   1   0  21]]
+  [PCA(150, whiten=False) + RBF SVM] fit=0.0789s | predict=0.0214s | accuracy=0.7946 (79.46%) | macro_F1=0.7384 | weighted_F1=0.7944
+  [Raw Pixels (1850 features) + RBF SVM] fit=0.4269s | predict=0.2304s | accuracy=0.7984 (79.84%) | macro_F1=0.7425 | weighted_F1=0.7984
+
+[Failure Analysis] Extracted 39 misclassified samples out of 258 test faces (15.12% error):
+  idx= 13 | True: Tony Blair           | Pred: George W Bush        | top2_margin=0.029 | gap(pred-true)=0.033
+  idx= 17 | True: George W Bush        | Pred: Colin Powell         | top2_margin=1.000 | gap(pred-true)=1.000
+  idx= 21 | True: Donald Rumsfeld      | Pred: George W Bush        | top2_margin=1.032 | gap(pred-true)=2.101
+  idx= 23 | True: Donald Rumsfeld      | Pred: George W Bush        | top2_margin=1.049 | gap(pred-true)=4.360
+  idx= 26 | True: Donald Rumsfeld      | Pred: Colin Powell         | top2_margin=1.059 | gap(pred-true)=6.478
+  idx= 31 | True: George W Bush        | Pred: Colin Powell         | top2_margin=1.013 | gap(pred-true)=1.013
+  idx= 37 | True: George W Bush        | Pred: Colin Powell         | top2_margin=1.042 | gap(pred-true)=1.042
+  idx= 48 | True: Donald Rumsfeld      | Pred: Colin Powell         | top2_margin=0.967 | gap(pred-true)=3.221
+  idx= 64 | True: George W Bush        | Pred: Colin Powell         | top2_margin=1.024 | gap(pred-true)=1.024
+  idx= 65 | True: Hugo Chavez          | Pred: Colin Powell         | top2_margin=0.020 | gap(pred-true)=0.074
+  idx= 69 | True: George W Bush        | Pred: Colin Powell         | top2_margin=0.982 | gap(pred-true)=0.982
+  idx= 70 | True: Hugo Chavez          | Pred: Colin Powell         | top2_margin=1.032 | gap(pred-true)=4.266
+  idx= 89 | True: George W Bush        | Pred: Colin Powell         | top2_margin=1.028 | gap(pred-true)=1.028
+  idx= 93 | True: Gerhard Schroeder    | Pred: Colin Powell         | top2_margin=1.008 | gap(pred-true)=1.008
+  idx= 95 | True: Hugo Chavez          | Pred: Colin Powell         | top2_margin=1.035 | gap(pred-true)=5.406
+  idx=105 | True: George W Bush        | Pred: Colin Powell         | top2_margin=1.017 | gap(pred-true)=1.017
+  idx=129 | True: Colin Powell         | Pred: Donald Rumsfeld      | top2_margin=0.975 | gap(pred-true)=2.105
+  idx=133 | True: Tony Blair           | Pred: George W Bush        | top2_margin=1.067 | gap(pred-true)=1.067
+  idx=145 | True: Hugo Chavez          | Pred: Colin Powell         | top2_margin=0.009 | gap(pred-true)=0.018
+  idx=148 | True: Tony Blair           | Pred: Colin Powell         | top2_margin=0.983 | gap(pred-true)=2.075
+  idx=150 | True: Hugo Chavez          | Pred: Colin Powell         | top2_margin=1.066 | gap(pred-true)=1.066
+  idx=157 | True: Ariel Sharon         | Pred: George W Bush        | top2_margin=1.012 | gap(pred-true)=2.052
+  idx=159 | True: George W Bush        | Pred: Colin Powell         | top2_margin=1.032 | gap(pred-true)=1.032
+  idx=165 | True: Hugo Chavez          | Pred: Colin Powell         | top2_margin=1.020 | gap(pred-true)=6.469
+  idx=168 | True: Ariel Sharon         | Pred: Donald Rumsfeld      | top2_margin=1.043 | gap(pred-true)=3.083
+  idx=172 | True: Tony Blair           | Pred: Gerhard Schroeder    | top2_margin=0.984 | gap(pred-true)=2.015
+  idx=179 | True: Gerhard Schroeder    | Pred: Colin Powell         | top2_margin=0.999 | gap(pred-true)=2.032
+  idx=182 | True: George W Bush        | Pred: Tony Blair           | top2_margin=0.983 | gap(pred-true)=0.983
+  idx=183 | True: Donald Rumsfeld      | Pred: Colin Powell         | top2_margin=2.034 | gap(pred-true)=2.075
+  idx=205 | True: George W Bush        | Pred: Colin Powell         | top2_margin=1.086 | gap(pred-true)=1.086
+  idx=208 | True: Colin Powell         | Pred: Donald Rumsfeld      | top2_margin=1.006 | gap(pred-true)=3.069
+  idx=209 | True: Ariel Sharon         | Pred: Colin Powell         | top2_margin=1.119 | gap(pred-true)=5.372
+  idx=211 | True: Hugo Chavez          | Pred: Gerhard Schroeder    | top2_margin=1.049 | gap(pred-true)=1.049
+  idx=217 | True: Ariel Sharon         | Pred: Colin Powell         | top2_margin=1.010 | gap(pred-true)=3.307
+  idx=220 | True: George W Bush        | Pred: Colin Powell         | top2_margin=1.016 | gap(pred-true)=1.016
+  idx=249 | True: Tony Blair           | Pred: George W Bush        | top2_margin=1.030 | gap(pred-true)=4.350
+  idx=252 | True: Donald Rumsfeld      | Pred: George W Bush        | top2_margin=1.075 | gap(pred-true)=2.090
+  idx=253 | True: Tony Blair           | Pred: Colin Powell         | top2_margin=1.016 | gap(pred-true)=3.329
+  idx=256 | True: Donald Rumsfeld      | Pred: Colin Powell         | top2_margin=0.002 | gap(pred-true)=0.014
+
+Generated 6 figures (200 DPI):
+  - fig1_eigenfaces_top12: C:\Users\AronicMoe\Documents\Projects\CSST-106_Lab\lab05_pca_eigenfaces\outputs\fig1_eigenfaces_top12.png
+  - fig2_eigenfaces_first3_vs_last3: C:\Users\AronicMoe\Documents\Projects\CSST-106_Lab\lab05_pca_eigenfaces\outputs\fig2_eigenfaces_first3_vs_last3.png
+  - fig3_cumulative_variance: C:\Users\AronicMoe\Documents\Projects\CSST-106_Lab\lab05_pca_eigenfaces\outputs\fig3_cumulative_variance.png
+  - fig4_confusion_and_whitening: C:\Users\AronicMoe\Documents\Projects\CSST-106_Lab\lab05_pca_eigenfaces\outputs\fig4_confusion_and_whitening.png
+  - fig5_failure_analysis: C:\Users\AronicMoe\Documents\Projects\CSST-106_Lab\lab05_pca_eigenfaces\outputs\fig5_failure_analysis.png
+  - fig6_reconstruction_progression: C:\Users\AronicMoe\Documents\Projects\CSST-106_Lab\lab05_pca_eigenfaces\outputs\fig6_reconstruction_progression.png
+Saved structured metrics JSON to: C:\Users\AronicMoe\Documents\Projects\CSST-106_Lab\lab05_pca_eigenfaces\outputs\results.json
